@@ -27,7 +27,7 @@ export function HomeSections() {
     .sort((a, b) => a.sortOrder - b.sortOrder);
   const heroPieces = [
     { id: "livbee", category: "웹 UI", title: "LIVBEE · 서비스 화면", href: "/projects/livbee", media: content.projects.find((project) => project.slug === "livbee")?.thumbnail },
-    { id: "detail", category: "상세페이지", title: "TV 제품 상세페이지", href: "/works", media: content.works.find((work) => work.id === "product-detail") },
+    { id: "promotion", category: "프로모션", title: "이노스 브랜드 데이", href: "/works", media: content.works.find((work) => work.id === "innos-brand-day-banner") },
     { id: "thumbnail", category: "썸네일", title: "제주 바다를 지키는 어벤져스", href: "/works", media: content.works.find((work) => work.id === "ocean-content-thumbnail") },
   ].filter((piece) => piece.media?.src);
   const [name, role] = home.hero.eyebrow.split("·").map((part) => part.trim());
