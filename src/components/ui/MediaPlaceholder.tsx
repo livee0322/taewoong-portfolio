@@ -71,7 +71,7 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
           onLoad={handleLoad}
         />
       ) : null}
-      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}>크게 보기 ↗</button> : null}
+      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}><span className="zoom-title">{title}</span><span className="zoom-action">크게 보기 ↗</span></button> : null}
       <div className="media-placeholder-grid" aria-hidden="true" />
       <div className="media-placeholder-mark" aria-hidden="true">
         <span>TL</span>
@@ -83,7 +83,7 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
     {source && zoom ? <dialog className="media-lightbox" ref={dialogRef} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
       <button type="button" className="media-lightbox-close" onClick={() => dialogRef.current?.close()} aria-label="이미지 닫기">닫기 ×</button>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={source} alt={description} />
+      <img src={source} alt={description} loading="lazy" />
       <p>{title}</p>
     </dialog> : null}
     </>
