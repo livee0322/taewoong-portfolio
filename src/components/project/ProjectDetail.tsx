@@ -29,7 +29,11 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
           <p className="project-subtitle">{project.subtitle}</p>
           <p className="project-summary">{project.summary}</p>
         </div>
-        <MediaPlaceholder media={project.thumbnail} priority className="project-hero-media" fitToOrientation={project.slug === "shopping-live"} />
+        {project.thumbnail.src ? <MediaPlaceholder media={project.thumbnail} priority className="project-hero-media" fitToOrientation={project.slug === "shopping-live"} /> : <div className="project-unpictured project-hero-unpictured">
+          <span className="eyebrow">{project.type}</span>
+          <strong>웹·앱 QA<br />UI 컴포넌트</strong>
+          <span>공개 가능한 화면 자료 없음</span>
+        </div>}
       </section>
 
       <section className="project-overview section page-shell">
@@ -66,20 +70,20 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
       {project.gallery.length ? <section className="project-gallery page-shell section" aria-labelledby="gallery-title">
         <div className="gallery-heading">
           <p className="eyebrow">Selected material</p>
-          <h2 id="gallery-title">{project.slug === "livbee" ? "같은 화면을, 크기에 맞게 다시 설계했습니다." : "준비부터 현장까지 이어진 작업입니다."}</h2>
+          <h2 id="gallery-title">{project.slug === "livbee" ? "PC와 모바일에서 달라지는 화면 구성" : "확인 가능한 작업 화면"}</h2>
           {project.slug === "livbee" ? (
-            <p className="gallery-note">PC 화면을 단순히 줄이지 않고 정보의 순서와 탐색 방식을 모바일 폭에 맞게 재배치했습니다. Main과 Community를 같은 화면끼리 비교할 수 있습니다.</p>
+            <p className="gallery-note">메인·커뮤니티의 PC/모바일 화면을 나란히 비교합니다. 정보 순서와 탐색 위치가 어떻게 달라지는지 확인할 수 있습니다.</p>
           ) : null}
         </div>
         {project.slug === "livbee" ? (
           <div className="responsive-pairs">
             <article className="responsive-pair" data-reveal>
-              <div className="responsive-pair-copy"><p className="eyebrow">01 / Main</p><h3>넓은 탐색 화면과 한 손의 탐색 흐름</h3><p>데스크톱의 좌측 탐색과 넓은 콘텐츠 영역을, 모바일에서는 상단 정보와 하단 내비게이션 중심으로 다시 배치했습니다.</p></div>
+              <div className="responsive-pair-copy"><p className="eyebrow">01 / Main</p><h3>넓은 탐색 화면과 한 손의 탐색 흐름</h3><p>데스크톱의 좌측 탐색과 콘텐츠 영역을 모바일 상단 정보·하단 내비게이션으로 재배치.</p></div>
               <figure className="pair-desktop"><MediaPlaceholder media={project.thumbnail} /><figcaption>Main · Desktop</figcaption></figure>
               <figure className="pair-mobile"><MediaPlaceholder media={project.gallery[1]} /><figcaption>Main · Mobile</figcaption></figure>
             </article>
             <article className="responsive-pair responsive-pair-reverse" data-reveal>
-              <div className="responsive-pair-copy"><p className="eyebrow">02 / Community</p><h3>목록의 밀도는 유지하고, 조작은 단순하게</h3><p>게시글 구조와 카테고리 맥락은 유지하면서 모바일에서는 검색과 탐색 요소가 화면을 가리지 않도록 정리했습니다.</p></div>
+              <div className="responsive-pair-copy"><p className="eyebrow">02 / Community</p><h3>목록의 밀도는 유지하고, 조작은 단순하게</h3><p>게시글과 카테고리 맥락을 유지하면서 모바일 검색·탐색 위치를 조정.</p></div>
               <figure className="pair-desktop"><MediaPlaceholder media={project.gallery[0]} /><figcaption>Community · Desktop</figcaption></figure>
               <figure className="pair-mobile"><MediaPlaceholder media={project.gallery[2]} /><figcaption>Community · Mobile</figcaption></figure>
             </article>
