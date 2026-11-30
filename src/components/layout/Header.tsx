@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FolioMark } from "@/components/ui/FolioMark";
 import { useEffect, useState } from "react";
 
 const navigation = [
@@ -26,7 +27,7 @@ export function Header() {
     <header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
       <div className="header-inner page-shell">
         <Link className="wordmark" href="/" aria-label="TAEWOONG LEE 홈">
-          TAEWOONG LEE
+          <FolioMark /><span>TAEWOONG LEE</span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => (
