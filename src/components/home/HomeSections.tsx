@@ -42,7 +42,7 @@ export function HomeSections() {
           <p className="hero-statement" data-reveal>{home.hero.description}</p>
           <div className="hero-intro-note"><p>{home.hero.period}</p><p>{home.hero.disciplines}</p></div>
         </div>
-        {heroProject ? <figure className="hero-feature" data-reveal>
+        {heroProject ? <figure className="hero-feature" data-reveal onPointerMove={(event) => { if (event.pointerType !== "mouse") return; const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`); }}>
           <MediaPlaceholder media={heroProject.thumbnail} priority className="hero-feature-image" />
           <figcaption><span>01 / Selected project</span><span>{heroProject.title}</span></figcaption>
         </figure> : null}
