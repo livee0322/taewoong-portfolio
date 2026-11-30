@@ -88,7 +88,7 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
           <div className="project-gallery-grid">
             {project.gallery.map((media) => (
               <figure className="project-gallery-item" data-reveal key={media.caption}>
-                <MediaPlaceholder media={media} />
+                <MediaPlaceholder media={media} zoom />
                 <figcaption>{media.caption}</figcaption>
                 {media.ratio === "detail" && media.src ? (
                   <a className="detail-view-link" href={media.src} target="_blank" rel="noreferrer">
