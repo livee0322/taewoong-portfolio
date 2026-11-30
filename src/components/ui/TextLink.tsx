@@ -7,11 +7,13 @@ type TextLinkProps = ComponentProps<typeof Link> & {
   arrow?: "↗" | "↑" | "←";
 };
 
-export function TextLink({ children, className = "", arrow = "↗", ...props }: TextLinkProps) {
+export function TextLink({ children, className = "", ...props }: TextLinkProps) {
+  const linkProps = { ...props };
+  delete linkProps.arrow;
   return (
-    <Link className={`text-link ${className}`} {...props}>
+    <Link className={`text-link ${className}`} {...linkProps}>
       <span>{children}</span>
-      <span className="text-link-arrow" aria-hidden="true" data-arrow={arrow} />
+
     </Link>
   );
 }

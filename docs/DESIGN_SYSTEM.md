@@ -1,65 +1,37 @@
-# Design system
+# Portfolio design system
 
-## Principles
+## Direction
+A personal folio, with work arranged as an image index and readable project records. Use original production imagery. The site identity comes from the TL monogram, paired sans/serif name treatment, measured type, and a consistent alignment system.
 
-The UI is neutral so that future project imagery carries the colour and personality. Editorial hierarchy, generous whitespace, and a consistent grid carry more weight than decorative cards or effects.
+- Page background: pure white `#FFFFFF`.
+- Primary text: near-black `#15171C`; secondary copy uses neutral gray.
+- Blue `#1649FF`: small index numbers, the name's final dot, link feedback, and pointer feedback. Never large blocks of blue headings.
+- The original TL vector mark shares a stem between two initials and uses a blue terminal. It is a website identity symbol, not a portfolio work or client asset.
+- Korean body copy uses the existing system sans stack. The surname uses a system serif italic as a small typographic contrast. No external font dependency.
 
-## Tokens
+## Composition
+- Header: small TL mark, name, compact navigation.
+- Cover: stacked name and signature at left; factual introduction and numbered project index at right.
+- Three preview images retain equal frames and spacing: service UI, promotion, thumbnail. They are existing images, not generated replacements.
+- Project records use image left / text right on desktop, stacked on mobile. Titles, summaries, scope and links remain outside the images.
+- Main works section contains four examples; /works holds all published work and filters.
+- Contact pairs a brief invitation with actual email and GitHub links.
 
-The implementation owns the canonical token values in `src/app/globals.css`.
+## Controls and symbols
+Use typography and a fine animated underline for navigation. Do not add repeated Unicode arrow glyphs or circular direction buttons. A small envelope identifies contact; image dialogs keep text labels and keyboard support. The pointer is a small outlined frame with a concise action label, disabled for touch and reduced motion.
 
-| Group | Defined values |
-| --- | --- |
-| Background | warm white `#F5F4F0`, surface `#FFFFFF` |
-| Text | primary `#171717`, muted neutral gray |
-| Border | low-contrast neutral gray |
-| Type weights | 400, 500, 600 |
-| Display XL | `clamp(4rem, 8vw, 7rem)` |
-| Display LG | `clamp(3.25rem, 6vw, 5.5rem)` |
-| Heading 1–3 | responsive 64/48/32px maximums |
-| Body | 20px large, 17px standard, 15px small, 13px label |
-| Space | 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160px |
-| Radius | 6, 12, 20px |
-| Motion | 160ms fast, 280ms base, 450ms slow |
+## Responsive and motion
+- 12-column section alignment, then a single reading column on mobile.
+- All preview rows remain aligned. No scroll hijacking or auto-moving gallery.
+- Reveal and hover are progressive enhancements: content remains visible without them.
+- Preserve prefers-reduced-motion and native focus outlines.
+- Local image files and static data remain the public rendering source.
 
-No accent colour is chosen at this stage. Do not add brand blue, purple, green, or a gradient until actual work establishes a reason for one.
+## Research notes
+Reviewed actual pages and public source for composition principles only:
+- [Adam Ho](https://www.adamho.com/): compact project index, information arranged as visual material.
+- [Laura Jouan archive](https://www.laurajouan.fr/archive): image-first archive and quiet metadata.
+- [Katharina Lutz source](https://github.com/Katharina-Lutz/Creative-Practice-Portfolio): deliberate type scale and CSS hover states. Source was read; no code or artwork was copied.
+- Pinterest search was attempted but could not be opened through the available browser search service.
 
-## Typography
-
-Pretendard is the intended Korean typeface; use the system fallback stack until a licensed/local asset is supplied. Use weight and space sparingly: display hierarchy comes from scale and line length, not repeated heavy bold text.
-
-- Display and section titles use weight 500, balanced wrapping, and a controlled maximum line length.
-- Body large, body, caption, eyebrow, and CTA roles keep their shared size and line-height instead of receiving page-specific values.
-- Korean headings use `word-break: keep-all` and `text-wrap: balance`. Shorten the sentence or adjust its measure before adding an intentional `<br>`; a manual break is reserved for a stable semantic pause in a display sentence.
-
-## Layout primitives
-
-- Global frame: maximum 1440px, responsive side padding.
-- Content frame: maximum 1280px.
-- Desktop: 12 columns; tablet: 8; mobile: 4.
-- Mobile horizontal padding: 20px.
-- Desktop section rhythm: 120–160px; smaller internal spacing uses the shared token scale only.
-
-Semantic spacing variables in `globals.css` own page edge, major section, chapter, heading-to-body, body-to-media, media-to-media, media-to-caption, and CTA gaps. Related media stays within the media gap; a new chapter uses the larger chapter or section gap.
-
-Components use `.page-shell`, `.content-grid`, and responsive CSS grid rules rather than each route inventing its own width.
-
-## Surface rules
-
-Borders organize secondary information. Shadows are near-absent. Radius signals media and controls, not every page section. A section should be a composition in space before it becomes a card.
-
-Use a major divider only for a chapter change and a minor divider for repeated records such as career rows. Do not add a divider when the section gap already makes the grouping clear.
-
-## Image grouping
-
-- Project storytelling may preserve a source image's native character, but archive previews use a category frame so each series reads as one group: video thumbnails and title graphics use `16:9`, event graphics use `1:1`, and long detail pages use `4:5`.
-- Preview frames use `object-fit: cover`; set a work-specific focal position when a face, product, title, or other essential information would otherwise be cropped.
-- A long vertical detail page pairs its `4:5` preview with a text link to the original file, so the full page is never lost, only summarized.
-- A visual series shares its image top and bottom, title start, caption position, and media gap. The archive uses three equal columns on desktop, two on tablet, and a large single-card horizontal gallery on mobile.
-- Responsive product screens are presented as a named Desktop–Mobile pair, with the desktop image as the base visual and the mobile image overlapping or following it.
-- Home uses one large lead work followed by a finite horizontal reel; the archive may use denser category compositions.
-- A mobile horizontal gallery card is sized `calc(100vw - 76px)` so the next card peeks by a constant ~20px regardless of viewport width, and the scroll container is edge-masked so a peeking card's title/description fades out instead of showing legible cut-off text.
-
-## Reveal safety
-
-Reveal is progressive enhancement, never a visibility dependency. Viewports up to 1023px, coarse pointers, and reduced-motion environments render content immediately. Desktop observation keeps a short failsafe and must leave zero hidden targets after a full-page scroll.
+Implementation owns exact values in src/app/globals.css. Original portfolio images, career records and external links must be preserved.

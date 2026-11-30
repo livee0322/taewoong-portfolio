@@ -6,7 +6,7 @@
 
 - Next.js (App Router), React, TypeScript
 - CSS variables 기반 design token
-- 파일 기반 TypeScript 콘텐츠 데이터
+- GitHub에 보관하는 정적 콘텐츠 데이터 (`src/data`, `src/content/seed.ts`)
 
 ## Local development
 
@@ -16,6 +16,8 @@ npm run dev
 ```
 
 `http://localhost:3000`에서 확인합니다.
+
+공개 사이트는 Supabase, GitHub API, 토큰 없이 저장소에 포함된 콘텐츠와 이미지로 동작합니다. 온라인 관리자 저장 및 업로드 API는 비활성화되어 있습니다. 기존 Supabase 프로젝트의 데이터를 대조하기 전까지 삭제하지 마세요.
 
 ## Quality commands
 
@@ -33,7 +35,7 @@ npm run build
 | `src/components` | layout, home, project, reusable UI components |
 | `src/data` | projects, works, career data |
 | `src/types` | shared content types |
-| `content` | future long-form project and work content source |
+| `content` | 공개 페이지의 기본 snapshot과 데이터 형식 |
 | `public/images` | optimized visual assets by project |
 | `docs` | this portfolio's canonical operating documents |
 
@@ -51,13 +53,15 @@ Before making a visual or structural change, read the brief and the document tha
 
 ## Adding a project
 
-1. Add its media to `public/images/<project-slug>/`.
+1. Add its original media to `public/images/<project-slug>/` and commit it to the PR branch.
 2. Add a `Project` entry in `src/data/projects.ts`, following [the project schema](docs/PROJECT_SCHEMA.md).
-3. Use `/projects/<slug>` to review the generated reusable detail template.
+3. Use the branch Preview at `/projects/<slug>` to review the generated detail template.
 4. Add long-form material under `content/projects/` when it grows beyond the data entry.
+
+For introductions and career, edit `src/content/seed.ts` and `src/data/career.ts`. Change project or work order using their existing `sortOrder` or array order. Keep original image paths intact when replacing content.
 
 ## Adding a visual work
 
 1. Follow [the asset workflow](docs/ASSET_WORKFLOW.md), then put an approved optimized preview in `public/images/selected-works/`.
-2. Add a `VisualWork` entry in `src/data/works.ts` with meaningful alt text.
+2. Add a `VisualWork` entry in `src/data/works.ts` with meaningful alt text. The site is rebuilt on GitHub push.
 3. Assign one of the existing editorial sizes. Do not create a new visual category page for an individual work.
