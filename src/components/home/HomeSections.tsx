@@ -30,6 +30,7 @@ export function HomeSections() {
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
+  const heroProject = homeProjects.find((project) => project.thumbnail.src);
   const [name, role] = home.hero.eyebrow.split("·").map((part) => part.trim());
 
   return (
@@ -41,10 +42,10 @@ export function HomeSections() {
           <p className="hero-statement" data-reveal>{home.hero.description}</p>
           <div className="hero-intro-note"><p>{home.hero.period}</p><p>{home.hero.disciplines}</p></div>
         </div>
-        <figure className="hero-feature" data-reveal>
-          <MediaPlaceholder media={homeProjects.find((project) => project.thumbnail.src)?.thumbnail ?? home.about.image} priority className="hero-feature-image" />
-          <figcaption><span>01 / Selected project</span><span>{homeProjects.find((project) => project.thumbnail.src)?.title ?? "Portfolio"}</span></figcaption>
-        </figure>
+        {heroProject ? <figure className="hero-feature" data-reveal>
+          <MediaPlaceholder media={heroProject.thumbnail} priority className="hero-feature-image" />
+          <figcaption><span>01 / Selected project</span><span>{heroProject.title}</span></figcaption>
+        </figure> : null}
         <a className="hero-scroll-link" href="#projects">대표 작업 살펴보기 <span aria-hidden="true">↓</span></a>
       </section>
 
