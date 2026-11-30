@@ -5,7 +5,7 @@ import { seedSnapshot } from "./seed";
 import type { PortfolioSnapshot, RevisionRecord } from "./schema";
 
 const DEFAULT_REPOSITORY = "livee0322/taewoong-portfolio";
-const DEFAULT_BRANCH = "main";
+const DEFAULT_BRANCH = "fix/remove-supabase-dependency";
 const DRAFT_PATH = "content/portfolio.draft.json";
 const PUBLISHED_PATH = "content/portfolio.published.json";
 const REVISIONS_PATH = "content/portfolio.revisions.json";
@@ -16,7 +16,11 @@ function settings() {
   const repository = process.env.GITHUB_REPOSITORY || DEFAULT_REPOSITORY;
   const [owner, repo] = repository.split("/");
   if (!owner || !repo) throw new Error("GITHUB_REPOSITORY는 owner/repository 형식이어야 합니다.");
-  return { owner, repo, branch: process.env.GITHUB_CONTENT_BRANCH || DEFAULT_BRANCH, token: process.env.GITHUB_CONTENT_TOKEN };
+  const branch = process.env.GITHUB_CONTENT_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || DEFAULT_BRANCH;
+  if (process.env.VERCEL_ENV === "preview" && branch === "main") {
+    throw new Error("Preview 환경에서는 운영 브랜치 main에 콘텐츠를 저장할 수 없습니다.");
+  }
+  return { owner, repo, branch, token: process.env.GITHUB_CONTENT_TOKEN };
 }
 
 async function github(path: string, init: RequestInit = {}) {
