@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type SyntheticEvent } from "react";
+import { useRef, useState, type SyntheticEvent } from "react";
 import { SafeImage } from "./SafeImage";
 import type { MediaTone, ObjectPosition, ProjectMedia } from "@/types/content";
 
@@ -14,6 +14,7 @@ type MediaPlaceholderProps = {
   fit?: "cover" | "contain";
   /** When true, a portrait-oriented source image is shown uncropped (contain) instead of being cover-cropped to the frame. Landscape/square sources are unaffected. */
   fitToOrientation?: boolean;
+  zoom?: boolean;
 };
 
 const FOCUS_POSITION: Record<ObjectPosition, string> = {
@@ -28,7 +29,8 @@ const FOCUS_POSITION: Record<ObjectPosition, string> = {
   "bottom-right": "right 80%",
 };
 
-export function MediaPlaceholder({ media, priority = false, className = "", fit, fitToOrientation = false }: MediaPlaceholderProps) {
+export function MediaPlaceholder({ media, priority = false, className = "", fit, fitToOrientation = false, zoom = false }: MediaPlaceholderProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const isProjectMedia = "alt" in media;
   const title = isProjectMedia ? media.caption : media.title;
   const description = isProjectMedia ? media.alt : media.description ?? "";
@@ -51,6 +53,7 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
         : objectPosition ? { objectFit: "cover" as const, objectPosition } : undefined;
 
   return (
+    <>
     <div
       className={`media-placeholder${source ? " has-source" : ""} media-${media.ratio} tone-${media.tone} ${className}`}
       {...(!source ? { role: "img", "aria-label": description } : {})}
@@ -68,6 +71,7 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
           onLoad={handleLoad}
         />
       ) : null}
+      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}>크게 보기 ↗</button> : null}
       <div className="media-placeholder-grid" aria-hidden="true" />
       <div className="media-placeholder-mark" aria-hidden="true">
         <span>TL</span>
@@ -76,5 +80,12 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
         <span>{title}</span>
       </div>
     </div>
+    {source && zoom ? <dialog className="media-lightbox" ref={dialogRef} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
+      <button type="button" className="media-lightbox-close" onClick={() => dialogRef.current?.close()} aria-label="이미지 닫기">닫기 ×</button>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={source} alt={description} />
+      <p>{title}</p>
+    </dialog> : null}
+    </>
   );
 }
