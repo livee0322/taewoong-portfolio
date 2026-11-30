@@ -165,3 +165,10 @@
     transition: none;
   }
 }
+
+@media (hover: hover) {
+  .livbeeMediaLink:hover :global(.media-real-image), .livbeeMediaLink:focus-visible :global(.media-real-image) { filter: brightness(.22); transform: scale(1.04) rotate(-1deg); }
+  .livbeeMediaLink:hover .mediaCta { transform: translate(-50%, -50%); background: transparent; box-shadow: none; }
+}
+.mediaCta { top: 50%; left: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; font-size: clamp(1.25rem, 2.5vw, 2.5rem); }
+.titleRow h3 { font-size: clamp(2rem, 3vw, 3.5rem); }
