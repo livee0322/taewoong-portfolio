@@ -865,3 +865,6 @@ body { -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .home-work-card .media-real-image, .project-card-media .gallery-project-link .media-real-image { transition: none; transform: none !important; }
 }
+
+.project-hero-unpictured { grid-column: 7 / -1; min-width: 0; align-self: start; }
+@media (max-width: 767px) { .project-hero-unpictured { grid-column: 1 / -1; } }
