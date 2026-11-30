@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import { visualWorks } from "@/data/works";
 import type { AssetRecord, PortfolioSnapshot } from "./schema";
 
-const featuredId = "mini-led-main-banner";
+const featuredId = "ocean-content-thumbnail";
 const reelIds = [
   "traffic-safety-thumbnail",
   "innos-tv-showroom-thumbnail",

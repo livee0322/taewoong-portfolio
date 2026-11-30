@@ -21,7 +21,7 @@ export function HomeSections() {
   const featuredWork = content.works.find((work) => work.published && work.showOnHome && work.homeFeatured)
     ?? content.works.find((work) => work.published && work.showOnHome)
     ?? content.works[0];
-  const selectedWorkIds = ["danawa-brand-banner", "product-box-artwork", "recycle-bin-detail-02"];
+  const selectedWorkIds = ["traffic-safety-title", "safe-tv-event", "shopping-live-banner"];
   const selectedWorks = selectedWorkIds.map((id) => content.works.find((work) => work.id === id && work.published)).filter((work) => work !== undefined);
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
@@ -88,13 +88,13 @@ export function HomeSections() {
       <section id="works" className="selected-works section page-shell" data-cms-section="home.works">
         <div className="works-heading-row"><SectionHeading eyebrow={home.works.eyebrow} title={home.works.title} description={home.works.description} /></div>
         <div className="home-work-grid">
-          {featuredWork ? <article className={`home-work-card${featuredWork.src.startsWith("/images/commerce-archive/") ? " is-original-artwork" : ""}`} data-reveal>
-            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} fit={featuredWork.src.startsWith("/images/commerce-archive/") ? "contain" : undefined} />
-            <p className="eyebrow">{featuredWork.category} {featuredWork.year ? ` / ${featuredWork.year} / ${featuredWork.role}` : ""}</p><h3><WorkTitle title={featuredWork.title} /></h3>
+          {featuredWork ? <article className="home-work-card" data-reveal>
+            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} />
+            <p className="eyebrow">{featuredWork.category}</p><h3><WorkTitle title={featuredWork.title} /></h3>
           </article> : null}
-          {selectedWorks.map((work) => <article className={`home-work-card${work.src.startsWith("/images/commerce-archive/") ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
-            <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} fit={work.src.startsWith("/images/commerce-archive/") ? "contain" : undefined} />
-            <p className="eyebrow">{work.category} {work.year ? ` / ${work.year} / ${work.role}` : ""}</p><h3><WorkTitle title={work.title} /></h3>
+          {selectedWorks.map((work) => <article className="home-work-card" data-reveal key={work.id}>
+            <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} />
+            <p className="eyebrow">{work.category}</p><h3><WorkTitle title={work.title} /></h3>
           </article>)}
         </div>
         <div className="works-footer-link"><TextLink href="/works">작업 전체 보기 <sup className="folio-count">{content.works.filter((work) => work.published).length}</sup></TextLink></div>
