@@ -13,7 +13,7 @@ export function WorksArchive() {
   const shownCount = content.works.filter((work) => work.published && (!selectedCategory || work.category === selectedCategory)).length;
   return (
     <main className="works-page page-shell" data-cms-section="works.archive">
-      <section className="works-page-hero"><SectionHeading eyebrow="작업 모음" title="실무에서 만든 작업을 모았습니다." description="유튜브 썸네일, 영상 타이틀과 자막, 이벤트 그래픽, 쇼핑라이브 콘텐츠, 상세페이지 중 공개 가능한 작업을 선별했습니다." as="h1" /></section>
+      <section className="works-page-hero"><SectionHeading eyebrow="작업 모음" title="작업 전체 보기" description="썸네일·영상 그래픽·배너·쇼핑라이브 콘텐츠·상세페이지를 유형별로 확인할 수 있습니다." as="h1" /></section>
       <nav className="works-filter" aria-label="작업 종류 선택">
         <button type="button" aria-pressed={selectedCategory === null} onClick={() => setSelectedCategory(null)}>전체</button>
         {categories.map((category) => <button type="button" key={category.id} aria-pressed={selectedCategory === category.label} onClick={() => setSelectedCategory(category.label)}>{category.label}</button>)}
