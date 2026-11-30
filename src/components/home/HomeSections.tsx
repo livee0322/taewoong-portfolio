@@ -5,6 +5,7 @@ import { ProjectCard } from "@/components/project/ProjectCard";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
+import { FolioMark, ContactSymbol } from "@/components/ui/FolioMark";
 import { WorkTitle } from "@/components/ui/WorkTitle";
 
 function Lines({ value, manual = true }: { value: string; manual?: boolean }) {
@@ -35,17 +36,28 @@ export function HomeSections() {
   return (
     <main>
       <section className="gallery-hero page-shell" aria-labelledby="hero-title">
-        <div className="gallery-hero-top"><p className="eyebrow">{home.hero.eyebrow}</p><p>{home.hero.period}</p></div>
-        <h1 id="hero-title" className="gallery-name" aria-label="TAEWOONG LEE"><span data-reveal>TAEWOONG</span><span data-reveal>LEE<span className="name-period">.</span><span className="hero-index" aria-hidden="true">©</span></span></h1>
-        <div className="gallery-hero-bottom"><p className="gallery-position">{home.hero.title}</p><p>{home.hero.disciplines}</p><a href="#projects" className="gallery-scroll" aria-label="대표 프로젝트로 이동"><span aria-hidden="true">↙</span></a></div>
+        <div className="folio-colophon"><p>{home.hero.eyebrow}</p><p>Selected work / {home.hero.period}</p></div>
+        <div className="folio-cover">
+          <div className="folio-name-block">
+            <h1 id="hero-title" className="gallery-name" aria-label="TAEWOONG LEE"><span data-reveal>TAEWOONG</span><span data-reveal>LEE<span className="name-period">.</span></span></h1>
+            <div className="folio-signature"><FolioMark /><p>기획 · 디자인<br />콘텐츠 · 커머스</p></div>
+          </div>
+          <div className="folio-introduction">
+            <p className="gallery-position">{home.hero.title}</p>
+            <p className="folio-description">{home.hero.description}</p>
+            <nav className="folio-index" aria-label="프로젝트 목차">
+              {homeProjects.map((project) => <a href={`/projects/${project.slug}`} key={project.id}><span>{project.number}</span><span>{project.title}</span><span className="index-rule" aria-hidden="true" /></a>)}
+            </nav>
+          </div>
+        </div>
         <div className="hero-exhibition" aria-label="대표 작업 미리보기">
           {heroPieces.map((piece, index) => <a className="exhibition-piece" href={piece.href} key={piece.id} data-reveal data-cursor="VIEW">
             <MediaPlaceholder media={{ src: piece.media!.src, alt: piece.media!.alt, tone: piece.media!.tone, ratio: "wide", caption: piece.title }} priority={index === 0} />
-            <span className="gallery-hover"><span>{piece.category}</span><strong>{piece.title}</strong><span>작업 보기 ↗</span></span>
+            <span className="gallery-hover"><span>{piece.category}</span><strong>{piece.title}</strong><span>작업 보기</span></span>
             <span className="exhibition-caption"><span>0{index + 1}</span><span>{piece.category}</span></span>
           </a>)}
         </div>
-        <p className="gallery-intro">{home.hero.description}</p>
+        <div className="folio-image-note"><span>서로 다른 매체, 하나의 작업 기록.</span><span>Web UI / Promotion / Content</span></div>
       </section>
 
       <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">
@@ -85,21 +97,21 @@ export function HomeSections() {
             <p className="eyebrow">{work.category}</p><h3><WorkTitle title={work.title} /></h3>
           </article>)}
         </div>
-        <div className="works-footer-link"><TextLink href="/works">작업 전체 보기</TextLink></div>
+        <div className="works-footer-link"><TextLink href="/works">작업 전체 보기 <sup className="folio-count">{content.works.filter((work) => work.published).length}</sup></TextLink></div>
       </section>
 
       <section id="contact" className="contact section page-shell" data-cms-section="home.contact">
         <div className="contact-ending">
           <div className="contact-copy">
-            <p className="eyebrow">{home.contact.eyebrow}</p>
+            <p className="eyebrow"><ContactSymbol />{home.contact.eyebrow}</p>
             <h2><Lines value={home.contact.title} /></h2>
             <p className="contact-intro">{home.contact.description}</p>
           </div>
           <div className="contact-card">
             <p className="contact-name">{name}</p>
             {role ? <p className="contact-role">{role}</p> : null}
-            {home.contact.email ? <p className="contact-line"><span>Email</span><a href={`mailto:${home.contact.email}`}>{home.contact.email} ↗</a></p> : null}
-            <p className="contact-line"><span>GitHub</span><a href="https://github.com/livee0322" target="_blank" rel="noopener noreferrer">github.com/livee0322 ↗</a></p>
+            {home.contact.email ? <p className="contact-line"><span>Email</span><a href={`mailto:${home.contact.email}`}>{home.contact.email}</a></p> : null}
+            <p className="contact-line"><span>GitHub</span><a href="https://github.com/livee0322" target="_blank" rel="noopener noreferrer">github.com/livee0322</a></p>
           </div>
         </div>
       </section>
