@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
-import { readPublishedSnapshot } from "@/content/github";
-
-export const dynamic = "force-dynamic";
+import { seedSnapshot } from "@/content/seed";
 
 export async function GET() {
-  return NextResponse.json(await readPublishedSnapshot());
+  return NextResponse.json(seedSnapshot);
 }
 
 const editingDisabled = () => NextResponse.json(
