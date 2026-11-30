@@ -20,6 +20,7 @@ function ExternalLinkIcon() {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const isLivbee = project.slug === "livbee";
+  const hasImage = Boolean(project.thumbnail.src);
 
   const media = (
     <MediaPlaceholder
@@ -30,8 +31,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
   );
 
   return (
-    <article className="project-card">
-      <div className="project-card-media" data-cursor="VIEW">
+    <article className={`project-card${hasImage ? "" : " project-card--unpictured"}`}>
+      {hasImage ? <div className="project-card-media" data-cursor="VIEW">
         {isLivbee ? (
           <a
             className={styles.livbeeMediaLink}
@@ -43,14 +44,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {media}
 
           </a>
-        ) : project.thumbnail.src ? <Link className="gallery-project-link" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
+        ) : <Link className="gallery-project-link" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
           {media}
-        </Link> : <Link className="project-unpictured" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
-          <span className="eyebrow">{project.type}</span>
-          <strong>화면 QA<br />UI 컴포넌트</strong>
-          <span>공개 화면 자료 준비 중 · 작업 범위 보기</span>
         </Link>}
-      </div>
+      </div> : null}
       <div className="project-card-meta">
         <p className="eyebrow">{project.number} / {project.category}</p>
         {isLivbee ? (
