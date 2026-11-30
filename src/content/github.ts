@@ -5,7 +5,7 @@ import { seedSnapshot } from "./seed";
 import type { PortfolioSnapshot, RevisionRecord } from "./schema";
 
 const DEFAULT_REPOSITORY = "livee0322/taewoong-portfolio";
-const DEFAULT_BRANCH = "fix/remove-supabase-dependency";
+const DEFAULT_BRANCH = "main";
 const DRAFT_PATH = "content/portfolio.draft.json";
 const PUBLISHED_PATH = "content/portfolio.published.json";
 const REVISIONS_PATH = "content/portfolio.revisions.json";
