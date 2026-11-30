@@ -20,7 +20,7 @@ export function WorksArchive() {
         <span className="works-filter-count" aria-live="polite">{String(shownCount).padStart(2, "0")} works</span>
       </nav>
       <section className="works-categories" aria-label="카테고리별 선별 작업">
-        {categories.filter((category) => !selectedCategory || category.label === selectedCategory).map((category) => => {
+        {categories.filter((category) => !selectedCategory || category.label === selectedCategory).map((category) => {
           const categoryIndex = categories.findIndex((item) => item.id === category.id);
           const categoryWorks = content.works.filter((work) => work.published && work.category === category.label);
           if (!categoryWorks.length) return null;
