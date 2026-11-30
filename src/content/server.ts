@@ -1,6 +1,5 @@
-import { readPublishedSnapshot } from "./github";
+import { seedSnapshot } from "./seed";
 
 export async function getInitialPublishedSnapshot() {
-  try { return await readPublishedSnapshot(); }
-  catch { const { seedSnapshot } = await import("./seed"); return structuredClone(seedSnapshot); }
+  return structuredClone(seedSnapshot);
 }
