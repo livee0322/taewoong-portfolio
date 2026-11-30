@@ -7,7 +7,7 @@ export const projects: Project[] = [
     category: "Product / Service",
     number: "01",
     title: "LIVBEE",
-    subtitle: "브랜드와 쇼호스트가 조건과 작업 이력을 확인하고 대화를 시작하는 매칭 서비스.",
+    subtitle: "브랜드와 쇼호스트가 조건과 작업 이력을 확인하는 매칭 서비스.",
     year: "Personal project · Ongoing",
     type: "Product / Service",
     roles: ["Product Planning", "UX/UI", "AI Workflow", "Browser QA", "Project Management"],
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     showOnHome: true,
     sortOrder: 1,
     intro:
-      "쇼핑라이브 현장에서는 출연 조건이 명확하지 않거나, DM과 지인 소개에 의존해 사람을 찾는 일이 반복됐습니다. 브랜드와 출연자가 서로의 조건과 작업 이력을 먼저 확인할 수 있도록 LIVBEE를 기획했습니다.",
+      "출연 조건이 흩어지고 DM에 의존하던 매칭 과정을 정리했습니다. 브랜드와 출연자가 서로의 조건·작업 이력을 먼저 확인하도록 화면 흐름을 설계했습니다.",
     sections: [
       {
         label: "Problem / Purpose",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     category: "Shopping Live / Commerce Content",
     number: "02",
     title: "쇼핑라이브 촬영 및 기획",
-    subtitle: "상품의 포인트를 찾고, 촬영과 콘텐츠를 거쳐 방송 현장까지 연결한 실무 작업.",
+    subtitle: "상품 분석에서 촬영·홍보물·방송 현장까지.",
     year: "Commerce experience",
     type: "Shopping Live / Commerce Content",
     roles: ["Product Analysis", "Content Planning", "Promotion Design", "Live Operation"],
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     showOnHome: true,
     sortOrder: 2,
     intro:
-      "쇼핑라이브는 방송 전의 준비에서 많은 부분이 결정됐습니다. 상품의 포인트와 필요한 장면을 정리한 뒤, 상세페이지·프로모션·현장 운영까지 하나의 판매 맥락으로 연결했습니다.",
+      "상품의 판매 포인트와 필요한 장면을 먼저 정리했습니다. 상세페이지·홍보물·방송 현장에 같은 메시지를 이어갔습니다.",
     sections: [
       {
         label: "Preparation",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     category: "Design / Content",
     number: "03",
     title: "실무 디자인 및 콘텐츠 제작",
-    subtitle: "상세페이지와 배너, 유튜브 썸네일·타이틀·자막을 실제 운영 목적에 맞춰 제작한 작업.",
+    subtitle: "상세페이지·배너·영상 그래픽을 채널별 목적에 맞게 제작.",
     year: "Professional experience",
     type: "Design / Content",
     roles: ["Visual Design", "Content Design", "Photo / Video", "Production"],
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     visible: true,
     showOnHome: true,
     sortOrder: 3,
-    intro: "상품과 채널에 따라 필요한 정보의 순서를 정리하고, 실제 게시와 운영에 쓰이는 그래픽과 영상 콘텐츠를 제작했습니다.",
+    intro: "상품과 채널에 맞춰 정보 순서를 정리하고 게시용 그래픽·영상 콘텐츠로 제작했습니다.",
     sections: [
       {
         label: "Scope",
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     category: "App QA / UI Design",
     number: "04",
     title: "셀러노트 앱 출시 QA 및 디자인 개선",
-    subtitle: "출시 전 웹·앱 화면을 점검하고 반복되는 UI를 컴포넌트로 정리해 실제 화면 개선으로 연결한 경험.",
+    subtitle: "웹·앱 화면 QA와 반복 UI의 컴포넌트 정리.",
     year: "GPA KOREA / SellerNote",
     type: "App QA / UI Design",
     roles: ["Release QA", "UI Improvement", "Component Design", "Design QA"],
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     visible: true,
     showOnHome: true,
     sortOrder: 4,
-    intro: "출시 전 화면을 사용자 흐름에 따라 확인하고, 화면마다 달랐던 반복 요소를 같은 규칙과 컴포넌트로 정리했습니다.",
+    intro: "웹·앱 화면의 수정 지점을 기록하고 반복 요소를 Figma 컴포넌트로 정리했습니다.",
     sections: [
       {
         label: "Available scope",
