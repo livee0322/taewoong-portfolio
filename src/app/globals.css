@@ -1035,7 +1035,32 @@ html { background: #fff; }
 .project-card--unpictured .project-card-summary { grid-column: 2; grid-row: 2; align-self: center; margin-top: 14px; }
 .project-card--unpictured .project-detail-link { grid-column: 1; grid-row: 3; order: 0; }
 .project-card--unpictured .project-card-tags { grid-column: 2; grid-row: 3; align-self: end; }
+.quote-demo-slots { grid-column: 8 / -1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: clamp(18px, 3vw, 38px); border: 1px solid var(--color-border); background: #fff; }
+.quote-demo-slots > .eyebrow { margin-bottom: 28px; color: var(--gallery-blue); }
+.quote-demo-slots > div { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; row-gap: 4px; padding: 22px 0; border-top: 1px solid var(--color-border); }
+.quote-demo-slots > div span { grid-row: 1 / 3; font-family: var(--folio-mono); font-size: 11px; }
+.quote-demo-slots strong { font-size: clamp(17px, 2vw, 24px); font-weight: 500; }
+.quote-demo-slots small, .quote-demo-slots > p:last-child { color: var(--color-muted); font-size: 12px; }
+.quote-demo-slots > p:last-child { margin-top: 22px; line-height: 1.6; }
+.livbee-operational-screens { margin-top: clamp(70px, 9vw, 130px); }
+.livbee-operational-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(24px, 5vw, 80px); padding-top: 22px; border-top: 1px solid var(--color-border); }
+.livbee-operational-screen + .livbee-operational-screen { margin-top: clamp(70px, 9vw, 130px); }
+.livbee-operational-copy h3 { margin-top: 28px; font-size: clamp(24px, 3vw, 42px); font-weight: 500; line-height: 1.25; letter-spacing: -.045em; }
+.livbee-operational-copy > p:last-child { max-width: 30ch; margin-top: 18px; color: var(--color-muted); line-height: 1.7; }
+.livbee-operational-screen figure { min-width: 0; margin: 0; }
+.livbee-operational-screen .media-placeholder { aspect-ratio: 16 / 10; background: #fff; }
+.livbee-operational-screen .media-real-image { object-fit: contain; }
+.livbee-operational-screen figcaption { margin-top: 12px; color: var(--color-muted); font-size: 12px; }
+.works-category-square .is-original-artwork .media-placeholder { aspect-ratio: 16 / 9; }
+.works-category-grid .is-original-artwork .media-real-image, .home-work-card.is-original-artwork .media-real-image { object-fit: contain; background: #fff; transform: none !important; }
+.works-category-grid .is-original-artwork .media-placeholder, .home-work-card.is-original-artwork .media-placeholder { background: #fff; }
+.work-provenance { font-size: 11px; line-height: 1.5; color: var(--color-muted); }
+.is-original-artwork .work-card-copy h3 { margin-top: 8px; }
+@media (max-width: 1023px) { .quote-demo-slots { grid-column: 1 / -1; } }
 @media (max-width: 767px) {
+  .livbee-operational-screen { grid-template-columns: 1fr; gap: 22px; }
+  .livbee-operational-copy h3 { margin-top: 12px; }
+  .quote-demo-slots { padding: 24px; }
   .selected-projects .section-heading > .eyebrow, .identity .section-heading > .eyebrow, .career .section-heading > .eyebrow, .workflow .section-heading > .eyebrow, .selected-works .section-heading > .eyebrow { margin-bottom: 12px; }
   .projects-list { margin-top: 28px; }
   .identity-layout, .home-work-grid { margin-top: 30px; }

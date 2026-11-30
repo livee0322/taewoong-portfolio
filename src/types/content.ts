@@ -51,6 +51,9 @@ export type VisualWork = {
   category: string;
   title: string;
   description?: string;
+  year?: string;
+  context?: string;
+  role?: string;
   tone: MediaTone;
   ratio: "wide" | "portrait" | "square" | "detail";
   src: string;

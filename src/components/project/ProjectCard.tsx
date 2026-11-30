@@ -49,7 +49,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </Link>}
       </div> : null}
       <div className="project-card-meta">
-        <p className="eyebrow">{project.number} / {project.category}</p>
+        <p className="eyebrow">{project.number} / {project.category} / {project.year}</p>
         {isLivbee ? (
           <div className={styles.titleRow}>
             <h3>{project.title}</h3>

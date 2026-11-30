@@ -13,7 +13,7 @@ export const projects: Project[] = [
     roles: ["Product Planning", "UX/UI", "AI Workflow", "Browser QA", "Project Management"],
     tools: ["Figma", "Asana", "Obsidian", "ChatGPT", "Claude", "Codex", "GitHub", "Vercel"],
     summary:
-      "브랜드와 쇼호스트의 조건·작업 이력을 확인하는 흐름 기획. 화면 구조와 UI/UX 설계, 구현 결과 검수.",
+      "쇼호스트 이력과 브랜드 모집 조건을 한눈에 확인하는 매칭 흐름. 화면 구조 설계·구현 및 운영 화면 검수.",
     thumbnail: {
       src: "/images/livbee/main-desktop.png",
       alt: "LIVBEE 프리뷰의 데스크톱 메인 화면. 쇼호스트 매칭 배너와 쇼핑라이브 목록이 보인다.",
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     showOnHome: true,
     sortOrder: 1,
     intro:
-      "출연 조건이 흩어지고 DM에 의존하던 매칭 과정을 정리했습니다. 브랜드와 출연자가 서로의 조건·작업 이력을 먼저 확인하도록 화면 흐름을 설계했습니다.",
+      "DM에 흩어지던 출연 조건과 작업 이력을 화면에 모았습니다. 단순 공고 게시판을 넘어 브랜드와 쇼호스트가 조건을 확인하고 제안·지원으로 이어지는 구조를 직접 설계·구현.",
     sections: [
       {
         label: "Problem / Purpose",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
       {
         label: "Build / QA",
         title: "PC·모바일 화면 비교와 브라우저 검수",
-        body: "공개 화면 자료는 메인·커뮤니티의 PC/모바일 네 장입니다. 두 화면의 정보 순서와 탐색 방식을 비교하고, 역할별 계정·화면 폭에서 문구와 흐름을 검수했습니다. 성과 수치는 별도로 제시하지 않습니다.",
+        body: "메인·커뮤니티의 PC/모바일 구성과 실제 운영 중인 쇼호스트 프로필·브랜드 공고 상세를 함께 확인. 역할별 탐색, 출연 이력, 모집 조건, 문의·지원 동선을 브라우저에서 검수. 성과 수치는 별도로 제시하지 않습니다.",
         items: ["ChatGPT · Claude · Codex", "GitHub · Vercel", "Responsive QA", "Iteration"],
       },
     ],
@@ -69,6 +69,20 @@ export const projects: Project[] = [
         ratio: "portrait",
         tone: "paper",
         caption: "모바일 · 커뮤니티",
+      },
+      {
+        src: "/images/livbee/host-profile.jpg",
+        alt: "LIVBEE 실제 쇼호스트 프로필 화면. 소개와 경력, 출연 조건, 대표 영상, 외부 링크와 제안 버튼이 보인다.",
+        ratio: "portrait",
+        tone: "paper",
+        caption: "운영 화면 · 쇼호스트 포트폴리오 상세",
+      },
+      {
+        src: "/images/livbee/campaign-detail.jpg",
+        alt: "LIVBEE 실제 브랜드 모집 공고 화면. 출연료와 모집 역할, 촬영일, 진행 방식, 촬영·모집 조건이 보인다.",
+        ratio: "wide",
+        tone: "paper",
+        caption: "운영 화면 · 브랜드 모집 공고 상세",
       },
     ],
   },
@@ -217,6 +231,45 @@ export const projects: Project[] = [
         title: "화면 검수와 반복 UI 정리",
         body: "검수 범위는 셀러차트 웹·앱 화면과 반복 UI입니다. 수정 지점을 기록하고 Figma Auto Layout·컴포넌트로 기준을 정리했습니다. 공개 가능한 화면 자료가 없어 개선 전후 이미지는 제시하지 않습니다.",
         items: ["Web / App QA", "Figma Auto Layout", "UI components", "Design improvement"],
+      },
+    ],
+    gallery: [],
+  },
+  {
+    id: "outdoor-quotation",
+    slug: "outdoor-quotation",
+    category: "업무 자동화 / 웹 도구",
+    number: "05",
+    title: "옥외광고 견적 계산 프로그램",
+    subtitle: "규격·소재·수량·후가공 조건을 견적서까지 연결한 사내 웹 도구.",
+    year: "2026 · 사내 업무",
+    type: "업무 자동화 / 웹 도구",
+    roles: ["업무 규칙 정리", "계산 흐름", "웹 UI", "출력 검수"],
+    tools: ["웹 프로그램", "브라우저 QA", "PDF / Excel"],
+    summary: "규격·소재·수량·후가공 조건에 따른 단가와 견적서 산출. 사내 사용 화면 설계와 검수.",
+    thumbnail: {
+      alt: "옥외광고 견적 계산 프로그램의 예시 데이터 기반 데모 화면 자리",
+      ratio: "wide",
+      tone: "paper",
+      caption: "사내 웹 도구 · 데모 화면 준비 중",
+    },
+    detailPageUrl: "/projects/outdoor-quotation",
+    visible: true,
+    showOnHome: true,
+    sortOrder: 5,
+    intro: "규격·소재·수량·후가공의 입력 조건을 계산 흐름으로 묶고 견적서 출력을 확인. 실제 거래처와 사내 단가는 공개하지 않습니다.",
+    sections: [
+      {
+        label: "Problem / Scope",
+        title: "반복 입력을 계산 조건으로 정리",
+        body: "견적마다 달라지는 규격, 소재, 수량, 후가공 조건을 입력 순서에 맞게 정리. 단가 반영과 출력 값의 연결을 브라우저에서 확인합니다.",
+        items: ["규격", "소재", "수량", "후가공"],
+      },
+      {
+        label: "Output / Demo",
+        title: "견적서까지 한 흐름으로",
+        body: "계산 결과에서 견적서 출력까지 이어지는 사내 웹 프로그램. 공개용 데모는 예시 데이터만 사용하며, 입력 화면과 출력 화면 캡처를 준비해 교체할 예정입니다.",
+        items: ["조건 입력 화면", "견적서 출력 화면", "예시 데이터만 공개"],
       },
     ],
     gallery: [],

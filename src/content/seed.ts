@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import { visualWorks } from "@/data/works";
 import type { AssetRecord, PortfolioSnapshot } from "./schema";
 
-const featuredId = "ocean-content-thumbnail";
+const featuredId = "mini-led-main-banner";
 const reelIds = [
   "traffic-safety-thumbnail",
   "innos-tv-showroom-thumbnail",
@@ -109,12 +109,13 @@ export const seedSnapshot: PortfolioSnapshot = {
     },
   },
   categories: [
-    { id: "youtube-thumbnail", label: "유튜브 썸네일", frame: "video", visible: true },
-    { id: "caption-title", label: "타이틀 및 자막 스타일 제작", frame: "video", visible: true },
     { id: "event-banner", label: "카드뉴스 및 배너", frame: "square", visible: true },
-    { id: "shopping-live", label: "쇼핑라이브 콘텐츠", frame: "video", visible: true },
     { id: "detail-page", label: "상세페이지", frame: "detail", visible: true },
     { id: "graphic-editorial", label: "그래픽·편집 디자인", frame: "video", visible: true },
+    { id: "product-guide", label: "제품·매뉴얼 디자인", frame: "video", visible: true },
+    { id: "shopping-live", label: "쇼핑라이브 콘텐츠", frame: "video", visible: true },
+    { id: "youtube-thumbnail", label: "유튜브 썸네일", frame: "video", visible: true },
+    { id: "caption-title", label: "타이틀 및 자막 스타일 제작", frame: "video", visible: true },
   ],
   works: visualWorks.map((work) => ({
     ...work,
