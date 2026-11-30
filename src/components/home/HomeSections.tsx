@@ -36,11 +36,11 @@ export function HomeSections() {
         <div className="folio-cover">
           <div className="folio-name-block">
             <h1 id="hero-title" className="gallery-name" aria-label="TAEWOONG LEE"><span data-reveal>TAEWOONG</span><span data-reveal>LEE<span className="name-period">.</span></span></h1>
-            <div className="folio-signature"><FolioMark /><p>기획 · 디자인<br />콘텐츠 · 커머스</p></div>
+            <div className="folio-signature"><FolioMark /><p>{home.hero.disciplines}</p></div>
           </div>
           <div className="folio-introduction">
             <p className="gallery-position">{home.hero.title}</p>
-            <p className="folio-description">{home.hero.description}</p>
+            {home.hero.description ? <p className="folio-description">{home.hero.description}</p> : null}
             <nav className="folio-index" aria-label="프로젝트 목차">
               {homeProjects.map((project) => <a href={`/projects/${project.slug}`} key={project.id}><span>{project.number}</span><span>{project.title}</span><svg className="folio-index-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></a>)}
             </nav>
@@ -65,7 +65,7 @@ export function HomeSections() {
       <section id="experience" className="career section page-shell" data-cms-section="home.career">
         <SectionHeading eyebrow={home.career.eyebrow} title={home.career.title} description={home.career.description} />
         <div className="career-route">{capabilities.map((item) => <span key={item.id}>{item.title}</span>)}</div>
-        <ol className="career-list">{content.career.filter((entry) => entry.visible).reverse().map((entry) => <li className={`career-item${entry.entryType === "personal-project" ? " career-item-personal" : ""}`} key={entry.id}><p className="career-period">{entry.period}</p><div className="career-company"><h3>{entry.company}</h3><p>{entry.team}</p></div><div className="career-detail"><p className="career-role">{entry.role}</p><p>{entry.description}</p></div></li>)}</ol>
+        <ol className="career-list">{content.career.filter((entry) => entry.visible).reverse().map((entry) => <li className={`career-item${entry.entryType === "personal-project" ? " career-item-personal" : ""}`} key={entry.id}><p className="career-period">{entry.period}</p><div className="career-company"><h3>{entry.company}</h3><p>{entry.team}</p></div><div className="career-detail"><p className="career-role">{entry.role}</p></div></li>)}</ol>
       </section>
 
       <section id="workflow" className="workflow section page-shell" data-cms-section="home.workflow">

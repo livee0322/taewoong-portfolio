@@ -26,7 +26,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <MediaPlaceholder
       media={project.thumbnail}
       priority={project.sortOrder === 1}
-      fit={project.slug === "shopping-live" ? "contain" : undefined}
+      fit="contain"
     />
   );
 

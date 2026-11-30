@@ -919,7 +919,8 @@ html { background: #fff; }
 .projects-list .project-card:nth-child(n) .project-card-media { grid-column: 1; order: 0; }
 .projects-list .project-card:nth-child(n) .project-card-meta { grid-column: 2; order: 1; border-top: 0; margin-top: 0; padding-top: 0 !important; }
 .projects-list .project-card-media .media-placeholder, .projects-list > [data-reveal]:nth-child(even) .project-card-media .media-placeholder { aspect-ratio: 16 / 10; }
-.projects-list .project-card-media .media-real-image { object-fit: contain; }
+.projects-list .project-card-media .media-placeholder { background: #f2f3f5; }
+.projects-list .project-card-media .media-real-image { object-fit: contain; background: #f2f3f5; }
 .projects-list .project-card-meta > h3, .projects-list .project-card-meta h3 { font-size: clamp(25px, 2.6vw, 38px); line-height: 1.2; margin-top: 14px; }
 .project-card-meta > .eyebrow { color: var(--color-muted); font-family: var(--folio-mono); white-space: normal; font-size: 9px; }
 .project-card-summary { font-size: 13px; line-height: 1.8; }
