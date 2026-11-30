@@ -71,7 +71,7 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
           onLoad={handleLoad}
         />
       ) : null}
-      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}><span className="zoom-title">{title}</span><span className="zoom-action">크게 보기 ↗</span></button> : null}
+      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}><span className="zoom-title">{title}</span><span className="zoom-action">크게 보기</span></button> : null}
       <div className="media-placeholder-grid" aria-hidden="true" />
       <div className="media-placeholder-mark" aria-hidden="true">
         <span>TL</span>
