@@ -13,7 +13,7 @@ export const projects: Project[] = [
     roles: ["Product Planning", "UX/UI", "AI Workflow", "Browser QA", "Project Management"],
     tools: ["Figma", "Asana", "Obsidian", "ChatGPT", "Claude", "Codex", "GitHub", "Vercel"],
     summary:
-      "브랜드와 쇼호스트의 조건·작업 이력을 확인하는 흐름을 기획했습니다. 화면 구조, UI/UX, 구현 결과 검수를 맡았습니다.",
+      "브랜드와 쇼호스트의 조건·작업 이력을 확인하는 흐름 기획. 화면 구조와 UI/UX 설계, 구현 결과 검수.",
     thumbnail: {
       src: "/images/livbee/main-desktop.png",
       alt: "LIVBEE 프리뷰의 데스크톱 메인 화면. 쇼호스트 매칭 배너와 쇼핑라이브 목록이 보인다.",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     roles: ["Product Analysis", "Content Planning", "Promotion Design", "Live Operation"],
     tools: ["Photoshop", "Illustrator", "Premiere Pro", "Camera workflow"],
     summary:
-      "상품 포인트를 정리해 촬영·프로모션·상세페이지에 반영했습니다. 쇼핑라이브 준비와 현장 운영에도 참여했습니다.",
+      "상품 포인트를 촬영·프로모션·상세페이지에 반영. 쇼핑라이브 준비와 현장 운영 참여.",
     thumbnail: {
       src: "/images/selected-works/tv-purchase-knowhow-thumbnail.jpg",
       alt: "TV 전시장과 진행자 두 명, TV 구매 관련 문구가 들어간 유튜브 썸네일",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     type: "Design / Content",
     roles: ["Visual Design", "Content Design", "Photo / Video", "Production"],
     tools: ["Photoshop", "Illustrator", "Premiere Pro", "Figma"],
-    summary: "상세페이지·프로모션 배너·유튜브 썸네일·영상 타이틀과 자막을 제작했습니다.",
+    summary: "상세페이지·프로모션 배너·유튜브 썸네일, 영상 타이틀·자막 제작.",
     thumbnail: {
       src: "/images/selected-works/innos-brand-day-banner.jpg",
       alt: "이노스 브랜드데이 행사 혜택과 TV 제품을 구성한 프로모션 배너",
