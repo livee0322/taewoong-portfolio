@@ -1,61 +1,80 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 export function RevealObserver() {
   const pathname = usePathname();
+  const cursor = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    const show = (target: HTMLElement) => {
-      target.classList.remove("reveal-pending");
-      target.classList.add("is-visible");
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const animations = new Set<Animation>();
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal], .section-heading h2, .story-section h2, .career-item");
+    let observer: IntersectionObserver | undefined;
+    if (!preference.matches && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(({target, isIntersecting}) => {
+          if (!isIntersecting) return;
+          observer?.unobserve(target);
+          const title = target.matches("h2, .gallery-name > span");
+          const animation = target.animate(title ? [
+            { opacity: 0, clipPath: "inset(100% 0 0 0)", transform: "translateY(30px)" },
+            { opacity: 1, clipPath: "inset(0)", transform: "translateY(0)" },
+          ] : [
+            { opacity: 0, transform: "translateY(32px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ], { duration: title ? 1000 : 800, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+          animations.add(animation);
+          void animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
+        });
+      }, { threshold: .1 });
+      targets.forEach((target) => observer?.observe(target));
+    }
+
+    let frame = 0;
+    let px = 0, py = 0, cx = 0, cy = 0;
+    let moving = false;
+    const updateCursor = () => {
+      cx += (px - cx) * .19;
+      cy += (py - cy) * .19;
+      if (cursor.current) cursor.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      if (Math.abs(px - cx) + Math.abs(py - cy) > .2) frame = requestAnimationFrame(updateCursor);
+      else moving = false;
     };
-    const showAll = () => targets.forEach(show);
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      window.matchMedia("(max-width: 1023px)").matches ||
-      window.matchMedia("(hover: none), (pointer: coarse)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
-      showAll();
-      return;
-    }
-
-    let observer: IntersectionObserver;
-
-    try {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            show(entry.target as HTMLElement);
-            observer.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -6%", threshold: 0.01 },
-      );
-    } catch {
-      showAll();
-      return;
-    }
-
-    targets.forEach((target) => {
-      target.classList.remove("is-visible");
-      target.classList.add("reveal-pending");
-      observer.observe(target);
-    });
-
-    const failsafe = window.setTimeout(showAll, 2400);
-
+    const move = (event: PointerEvent) => {
+      if (!fine.matches || preference.matches || !cursor.current) return;
+      px = event.clientX; py = event.clientY;
+      const target = (event.target as Element).closest("[data-cursor], .work-card, .reel-card, .media-zoom-trigger");
+      cursor.current.dataset.active = "true";
+      cursor.current.dataset.hover = target ? "true" : "false";
+      cursor.current.textContent = target ? target.getAttribute("data-cursor") || "VIEW" : "";
+      if (!moving) { moving = true; frame = requestAnimationFrame(updateCursor); }
+    };
+    const leave = () => { if (cursor.current) cursor.current.dataset.active = "false"; };
+    const scroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    const finish = () => { animations.forEach((animation) => animation.cancel()); animations.clear(); };
+    const preferenceChange = () => { if (preference.matches) { finish(); leave(); } };
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", leave);
+    document.addEventListener("focusin", finish);
+    window.addEventListener("scroll", scroll, { passive: true });
+    preference.addEventListener("change", preferenceChange);
+    scroll();
     return () => {
-      window.clearTimeout(failsafe);
-      observer.disconnect();
-      showAll();
+      observer?.disconnect(); finish(); cancelAnimationFrame(frame); leave();
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+      document.removeEventListener("focusin", finish);
+      window.removeEventListener("scroll", scroll);
+      preference.removeEventListener("change", preferenceChange);
     };
   }, [pathname]);
 
-  return null;
+  return <><div className="reading-progress" ref={progress} aria-hidden="true" /><div className="gallery-cursor" ref={cursor} aria-hidden="true" /></>;
 }
