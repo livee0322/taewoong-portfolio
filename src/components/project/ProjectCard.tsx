@@ -46,9 +46,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <ExternalLinkIcon />
             </span>
           </a>
-        ) : <Link className="gallery-project-link" href={`/projects/${project.slug}`}>
+        ) : project.thumbnail.src ? <Link className="gallery-project-link" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
           {media}
-          <span className="gallery-hover"><span>{project.category}</span><strong>{project.title}</strong><span>프로젝트 보기 ↗</span></span>
+        </Link> : <Link className="project-unpictured" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
+          <span className="eyebrow">{project.type}</span>
+          <strong>화면 QA<br />UI 컴포넌트</strong>
+          <span>공개 화면 자료 준비 중 · 작업 범위 보기 ↗</span>
         </Link>}
       </div>
       <div className="project-card-meta">
