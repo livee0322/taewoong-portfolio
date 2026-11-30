@@ -23,6 +23,7 @@ export function HomeSections() {
     ?? content.works[0];
   const selectedWorkIds = ["traffic-safety-title", "safe-tv-event", "shopping-live-banner"];
   const selectedWorks = selectedWorkIds.map((id) => content.works.find((work) => work.id === id && work.published)).filter((work) => work !== undefined);
+  const visibleWorkCategories = new Set(content.categories.filter((category) => category.visible).map((category) => category.label));
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -97,7 +98,7 @@ export function HomeSections() {
             <p className="eyebrow">{work.category}</p><h3><WorkTitle title={work.title} /></h3>
           </article>)}
         </div>
-        <div className="works-footer-link"><TextLink href="/works">작업 전체 보기 <sup className="folio-count">{content.works.filter((work) => work.published).length}</sup></TextLink></div>
+        <div className="works-footer-link"><TextLink href="/works">작업 전체 보기 <sup className="folio-count">{content.works.filter((work) => work.published && visibleWorkCategories.has(work.category)).length}</sup></TextLink></div>
       </section>
 
       <section id="contact" className="contact section page-shell" data-cms-section="home.contact">

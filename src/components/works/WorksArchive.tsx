@@ -10,7 +10,8 @@ export function WorksArchive() {
   const content = usePortfolioContent();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const categories = content.categories.filter((category) => category.visible && content.works.some((work) => work.published && work.category === category.label));
-  const shownCount = content.works.filter((work) => work.published && (!selectedCategory || work.category === selectedCategory)).length;
+  const visibleCategoryLabels = new Set(categories.map((category) => category.label));
+  const shownCount = content.works.filter((work) => work.published && visibleCategoryLabels.has(work.category) && (!selectedCategory || work.category === selectedCategory)).length;
   return (
     <main className="works-page page-shell" data-cms-section="works.archive">
       <section className="works-page-hero"><SectionHeading eyebrow="작업 모음" title="작업 전체 보기" description="커머스 배너·상세페이지·패키지와 영상 그래픽을 유형별로 확인할 수 있습니다." as="h1" /></section>

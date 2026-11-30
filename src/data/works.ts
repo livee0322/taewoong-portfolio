@@ -1,33 +1,6 @@
 import type { VisualWork } from "@/types/content";
 
 export const visualWorks: VisualWork[] = [
-  {
-    id: "mini-led-main-banner",
-    category: "카드뉴스 및 배너",
-    title: "미니 LED 제품 메인 배너",
-    description: "제품 특장점을 가로 화면에 정리한 와이드 메인 배너.",
-    year: "2020–2021", context: "올인닷컴 · 이노스TV", role: "커머스 배너 디자인",
-    tone: "paper", ratio: "wide", src: "/images/commerce-archive/mini-led-main-banner.jpg",
-    alt: "미니 LED TV의 화면 표현과 제품 특징을 소개하는 가로형 메인 배너",
-  },
-  {
-    id: "danawa-brand-banner",
-    category: "카드뉴스 및 배너",
-    title: "다나와 브랜드관 상단 배너",
-    description: "가격비교 플랫폼 브랜드관에 맞춘 이노스 TV 출시 비주얼.",
-    year: "2020–2021", context: "올인닷컴 · 이노스TV", role: "브랜드 배너 디자인",
-    tone: "paper", ratio: "wide", src: "/images/commerce-archive/danawa-brand-store-banner.jpg",
-    alt: "이노스 괴물 TV 출시 메시지와 TV 제품이 배치된 브랜드관 상단 가로 배너",
-  },
-  ...[1, 2, 3, 4, 5, 6].map((part): VisualWork => ({
-    id: `tv-s6570ku-detail-${String(part).padStart(2, "0")}`,
-    category: "상세페이지",
-    title: `S6570KU TV 상세페이지 · ${String(part).padStart(2, "0")} / 06`,
-    description: "스펙·제품 특징·구매 전 확인 정보를 순서대로 배치한 TV 상세페이지 원본 시안.",
-    year: "2020–2021", context: "올인닷컴 · 이노스TV", role: "상세페이지 디자인",
-    tone: "paper", ratio: "detail", src: `/images/commerce-archive/tv-s6570ku-detail-${String(part).padStart(2, "0")}.jpg`,
-    alt: `S6570KU TV 상세페이지의 ${part}번째 세로 원본 시안`,
-  })),
   ...[2, 3, 4, 5, 6].map((part): VisualWork => ({
     id: `recycle-bin-detail-${String(part).padStart(2, "0")}`,
     category: "상세페이지",
@@ -37,24 +10,6 @@ export const visualWorks: VisualWork[] = [
     tone: "paper", ratio: "detail", src: `/images/commerce-archive/recycle-bin-detail-${String(part).padStart(2, "0")}.png`,
     alt: `분리수거함 상세페이지의 ${part - 1}번째 세로 원본 시안`,
   })),
-  {
-    id: "wireless-dex-guide",
-    category: "제품·매뉴얼 디자인",
-    title: "무선 DeX 기능 안내 영상 그래픽",
-    description: "TV 기능을 소개하는 사용 안내 영상용 커버. 단계별 매뉴얼 화면은 포함하지 않습니다.",
-    year: "2020–2021", context: "올인닷컴 · 이노스TV", role: "제품 안내 콘텐츠",
-    tone: "paper", ratio: "wide", src: "/images/commerce-archive/wireless-dex-guide.jpg",
-    alt: "이노스 TV 무선 DeX 기능 소개편의 영상 커버 그래픽",
-  },
-  {
-    id: "bluetooth-connection-guide",
-    category: "제품·매뉴얼 디자인",
-    title: "블루투스 연결 방법 안내 영상 그래픽",
-    description: "제품 연결 방법을 알리는 사용 안내 영상용 커버.",
-    year: "2020–2021", context: "올인닷컴 · 이노스TV", role: "제품 안내 콘텐츠",
-    tone: "paper", ratio: "wide", src: "/images/commerce-archive/bluetooth-connection-guide.png",
-    alt: "이노스 TV 블루투스 연결 방법을 알리는 영상 커버 그래픽",
-  },
   {
     id: "product-box-artwork",
     category: "그래픽·편집 디자인",
@@ -352,15 +307,6 @@ export const visualWorks: VisualWork[] = [
     ratio: "wide",
     src: "/images/selected-works/quantum-mini-led-campaign-banner.jpg",
     alt: "야경 도시 화면이 담긴 TV와 미니 LED 문구가 있는 캠페인 배너",
-  },
-  {
-    id: "product-detail",
-    category: "상세페이지",
-    title: "로컬 디밍 기술로 밝고 더 선명하게",
-    tone: "paper",
-    ratio: "detail",
-    src: "/images/selected-works/tv-product-detail.jpg",
-    alt: "TV 화면의 밝기와 CPU, 해상도를 설명하는 세로형 상세페이지",
   },
   {
     id: "rawon-recycle-bin-detail",
