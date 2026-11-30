@@ -67,7 +67,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ) : (
           <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
         )}
-        <Link className="project-detail-link" href={`/projects/${project.slug}`}>프로젝트 상세</Link>
         <p className="project-card-summary">{project.summary}</p>
         <ul className="project-card-tags" aria-label={`${project.title} 역할`}>
           {project.roles.slice(0, 3).map((role) => <li key={role}>{role}</li>)}
