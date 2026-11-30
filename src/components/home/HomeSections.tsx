@@ -27,11 +27,6 @@ export function HomeSections() {
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
-  const heroPieces = [
-    { id: "livbee", category: "웹 UI", title: "LIVBEE · 서비스 화면", href: "/projects/livbee", media: content.projects.find((project) => project.slug === "livbee")?.thumbnail },
-    { id: "promotion", category: "프로모션", title: "이노스 브랜드 데이", href: "/works", media: content.works.find((work) => work.id === "innos-brand-day-banner") },
-    { id: "thumbnail", category: "썸네일", title: "제주 바다를 지키는 어벤져스", href: "/works", media: content.works.find((work) => work.id === "ocean-content-thumbnail") },
-  ].filter((piece) => piece.media?.src);
   const [name, role] = home.hero.eyebrow.split("·").map((part) => part.trim());
 
   return (
@@ -51,14 +46,6 @@ export function HomeSections() {
             </nav>
           </div>
         </div>
-        <div className="hero-exhibition" aria-label="대표 작업 미리보기">
-          {heroPieces.map((piece, index) => <a className="exhibition-piece" href={piece.href} key={piece.id} data-reveal data-cursor="VIEW">
-            <MediaPlaceholder media={{ src: piece.media!.src, alt: piece.media!.alt, tone: piece.media!.tone, ratio: "wide", caption: piece.title }} priority={index === 0} />
-            <span className="gallery-hover"><span>{piece.category}</span><strong>{piece.title}</strong><span>작업 보기</span></span>
-            <span className="exhibition-caption"><span>0{index + 1}</span><span>{piece.category}</span></span>
-          </a>)}
-        </div>
-        <div className="folio-image-note"><span>서로 다른 매체, 하나의 작업 기록.</span><span>Web UI / Promotion / Content</span></div>
       </section>
 
       <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">

@@ -100,11 +100,11 @@ export const projects: Project[] = [
     summary:
       "상품 포인트를 촬영·프로모션·상세페이지에 반영. 쇼핑라이브 준비와 현장 운영 참여.",
     thumbnail: {
-      src: "/images/selected-works/tv-purchase-knowhow-thumbnail.jpg",
-      alt: "TV 전시장과 진행자 두 명, TV 구매 관련 문구가 들어간 유튜브 썸네일",
+      src: "/images/selected-works/live-commerce-studio.png",
+      alt: "TV 전시 공간에서 두 명의 진행자가 제품을 소개하는 쇼핑라이브 현장 화면",
       ratio: "wide",
       tone: "stone",
-      caption: "Commerce content · YouTube thumbnail",
+      caption: "Shopping Live · studio",
     },
     detailPageUrl: "/projects/shopping-live",
     visible: true,

@@ -6,8 +6,6 @@ import type { AssetRecord, PortfolioSnapshot } from "./schema";
 const featuredId = "ocean-content-thumbnail";
 const reelIds = [
   "traffic-safety-thumbnail",
-  "innos-tv-showroom-thumbnail",
-  "tv-purchase-thumbnail",
   "safety-ga-sister-thumbnail",
   "pyojoon-gobaek-thumbnail",
   "seobu-hope-concert-thumbnail",
