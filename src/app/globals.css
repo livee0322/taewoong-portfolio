@@ -795,3 +795,9 @@ body { -webkit-font-smoothing: antialiased; }
   .gallery-cursor { display: none !important; }
   .exhibition-piece .media-real-image, .gallery-project-link .media-real-image { transform: none !important; }
 }
+
+.media-zoom-trigger { flex-direction: column; gap: 20px; text-align: left; align-items: flex-start; }
+.zoom-title { font-size: clamp(20px, 2.6vw, 42px); line-height: 1.25; letter-spacing: -.04em; max-width: 23ch; transform: translateY(12px); transition: transform 500ms var(--ease-out); }
+.zoom-action { font-size: 12px; letter-spacing: .05em; }
+.media-zoom-trigger:hover .zoom-title, .media-zoom-trigger:focus-visible .zoom-title { transform: none; }
+@media (max-width: 767px) { .media-zoom-trigger .zoom-title { display: none; } }
