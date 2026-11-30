@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Project } from "@/types/content";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import styles from "./ProjectCard.module.css";
@@ -30,7 +31,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article className="project-card">
-      <div className="project-card-media">
+      <div className="project-card-media" data-cursor="VIEW">
         {isLivbee ? (
           <a
             className={styles.livbeeMediaLink}
@@ -45,7 +46,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <ExternalLinkIcon />
             </span>
           </a>
-        ) : media}
+        ) : <Link className="gallery-project-link" href={`/projects/${project.slug}`}>
+          {media}
+          <span className="gallery-hover"><span>{project.category}</span><strong>{project.title}</strong><span>프로젝트 보기 ↗</span></span>
+        </Link>}
       </div>
       <div className="project-card-meta">
         <p className="eyebrow">{project.number} / {project.category}</p>
@@ -64,8 +68,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </a>
           </div>
         ) : (
-          <h3>{project.title}</h3>
+          <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
         )}
+        <Link className="project-detail-link" href={`/projects/${project.slug}`}>프로젝트 상세 ↗</Link>
         <p className="project-card-summary">{project.summary}</p>
         <ul className="project-card-tags" aria-label={`${project.title} 역할`}>
           {project.roles.slice(0, 3).map((role) => <li key={role}>{role}</li>)}
