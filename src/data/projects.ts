@@ -215,7 +215,7 @@ export const projects: Project[] = [
       {
         label: "Available scope",
         title: "출시 QA와 반복 UI 개선을 맡았습니다.",
-        body: "웹·앱의 실제 화면을 확인하며 수정이 필요한 지점을 기록하고, Figma Auto Layout과 컴포넌트로 반복 UI의 기준을 정리했습니다. 공개 가능한 대표 이미지는 CMS에서 추가할 수 있도록 준비했습니다.",
+        body: "웹·앱의 실제 화면을 확인하며 수정이 필요한 지점을 기록하고, Figma Auto Layout과 컴포넌트로 반복 UI의 기준을 정리했습니다. 공개 가능한 대표 이미지는 확보되면 저장소에 추가할 수 있습니다.",
         items: ["Web / App QA", "Figma Auto Layout", "UI components", "Design improvement"],
       },
     ],
