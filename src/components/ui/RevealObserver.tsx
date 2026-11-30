@@ -50,7 +50,7 @@ export function RevealObserver() {
       const target = (event.target as Element).closest("[data-cursor], .work-card, .reel-card, .media-zoom-trigger");
       cursor.current.dataset.active = "true";
       cursor.current.dataset.hover = target ? "true" : "false";
-      cursor.current.textContent = target ? target.getAttribute("data-cursor") || "VIEW" : "";
+      cursor.current.textContent = target ? (target.getAttribute("data-cursor") === "VIEW" ? "열기" : target.getAttribute("data-cursor") || "열기") : "";
       if (!moving) { moving = true; frame = requestAnimationFrame(updateCursor); }
     };
     const leave = () => { if (cursor.current) cursor.current.dataset.active = "false"; };
