@@ -4,7 +4,6 @@ import { usePortfolioContent } from "@/content/ContentProvider";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TextLink } from "@/components/ui/TextLink";
 import { FolioMark, ContactSymbol } from "@/components/ui/FolioMark";
 import { WorkTitle } from "@/components/ui/WorkTitle";
 
@@ -18,12 +17,12 @@ export function HomeSections() {
   const content = usePortfolioContent();
   const { home } = content;
   const capabilities = home.about.capabilities.filter((item) => item.visible);
-  const featuredWork = content.works.find((work) => work.published && work.showOnHome && work.homeFeatured)
-    ?? content.works.find((work) => work.published && work.showOnHome)
-    ?? content.works[0];
-  const selectedWorkIds = ["traffic-safety-title", "safe-tv-event", "shopping-live-banner"];
-  const selectedWorks = selectedWorkIds.map((id) => content.works.find((work) => work.id === id && work.published)).filter((work) => work !== undefined);
   const visibleWorkCategories = new Set(content.categories.filter((category) => category.visible).map((category) => category.label));
+  const curatedWorkIds = ["ocean-content-thumbnail", "traffic-safety-title", "safe-tv-event", "shopping-live-banner"];
+  const curatedWorkOrder = new Map(curatedWorkIds.map((id, index) => [id, index]));
+  const homeWorks = content.works
+    .filter((work) => work.published && visibleWorkCategories.has(work.category))
+    .sort((a, b) => (curatedWorkOrder.get(a.id) ?? curatedWorkIds.length) - (curatedWorkOrder.get(b.id) ?? curatedWorkIds.length));
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -76,16 +75,14 @@ export function HomeSections() {
       <section id="works" className="selected-works section page-shell" data-cms-section="home.works">
         <div className="works-heading-row"><SectionHeading eyebrow={home.works.eyebrow} title={home.works.title} description={home.works.description} /></div>
         <div className="home-work-grid">
-          {featuredWork ? <article className="home-work-card" data-reveal>
-            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} />
-            <p className="eyebrow">{featuredWork.category}</p><h3><WorkTitle title={featuredWork.title} /></h3>
-          </article> : null}
-          {selectedWorks.map((work) => <article className="home-work-card" data-reveal key={work.id}>
-            <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} />
-            <p className="eyebrow">{work.category}</p><h3><WorkTitle title={work.title} /></h3>
-          </article>)}
+          {homeWorks.map((work, index) => {
+            const isOriginalArtwork = work.src.startsWith("/images/commerce-archive/");
+            return <article className={`home-work-card${isOriginalArtwork ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
+              <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={index < 2} fit={isOriginalArtwork ? "contain" : undefined} />
+              <p className="eyebrow">{work.category}</p><h3><WorkTitle title={work.title} /></h3>
+            </article>;
+          })}
         </div>
-        <div className="works-footer-link"><TextLink href="/works">작업 전체 보기 <sup className="folio-count">{content.works.filter((work) => work.published && visibleWorkCategories.has(work.category)).length}</sup></TextLink></div>
       </section>
 
       <section id="contact" className="contact section page-shell" data-cms-section="home.contact">
