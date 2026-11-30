@@ -27,7 +27,7 @@ export function WorksArchive() {
           return <section className={`works-category works-category-${category.frame}`} key={category.id} aria-labelledby={`category-${categoryIndex}`}>
             <div className="works-category-heading"><p className="eyebrow">{String(categoryIndex + 1).padStart(2, "0")}</p><h2 id={`category-${categoryIndex}`}>{category.label}</h2></div>
             <div className="works-category-grid">{categoryWorks.map((work, workIndex) => <article className={`work-card work-${work.ratio}`} data-reveal key={work.id}>
-              <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.caption ?? work.category, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 2} />
+              <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.caption ?? work.category, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 2} zoom />
               <div className="work-card-copy"><h3><WorkTitle title={work.title} /></h3>{work.description ? <p className="work-card-description">{work.description}</p> : null}{work.ratio === "detail" ? <a className="detail-view-link" href={work.src} target="_blank" rel="noreferrer">원본 전체 보기 ↗</a> : null}</div>
             </article>)}</div>
           </section>;
