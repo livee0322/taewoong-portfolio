@@ -69,7 +69,7 @@ export const seedSnapshot: PortfolioSnapshot = {
     about: {
       eyebrow: "About",
       title: "디자인을 중심으로 넓혀온 실무 영역",
-      description: "상세페이지·콘텐츠 제작과 쇼핑라이브 운영을 거쳐 웹·앱 UI와 화면 검수로 작업 범위를 넓혔습니다.",
+      description: "상세페이지·콘텐츠 제작에서 쇼핑라이브 운영, 웹·앱 UI와 화면 검수까지 이어진 작업.",
       image: aboutImage,
       capabilities: [
         { id: "design", title: "Design", description: "매뉴얼 · DVD 커버 · 제안서 포스터 · 이벤트/대판 배너 · 카드뉴스", visible: true },
