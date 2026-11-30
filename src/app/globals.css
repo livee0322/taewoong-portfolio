@@ -997,3 +997,15 @@ html { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .text-link::after, .index-rule { transition: none; }
 }
+
+
+/* Archive follows the same image index rather than staggered cards. */
+.works-page-hero .section-heading > h1 { color: var(--color-text); font-size: clamp(36px, 5vw, 68px); }
+.works-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+.works-category-grid .work-card:nth-child(n) { margin-top: 0; }
+.works-category-grid .work-card-copy { padding-top: 12px; margin-top: 12px; }
+.work-card-copy h3 { font-size: 17px; line-height: 1.45; letter-spacing: -.035em; }
+.works-category-heading .eyebrow { font-family: var(--folio-mono); font-size: 10px; }
+.works-category-heading h2 { font-size: clamp(22px, 2.3vw, 32px); }
+@media (max-width: 1023px) { .works-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .works-category-grid { grid-template-columns: 1fr; gap: 36px; } }
