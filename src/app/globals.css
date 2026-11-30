@@ -1009,3 +1009,40 @@ html { background: #fff; }
 .works-category-heading h2 { font-size: clamp(22px, 2.3vw, 32px); }
 @media (max-width: 1023px) { .works-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .works-category-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+/* Folio alignment and image framing refinements. */
+:root { --space-section: clamp(72px, 6.5vw, 88px); }
+.selected-projects, .identity, .career, .workflow, .selected-works, .contact { padding-top: var(--space-section); }
+.selected-projects .section-heading, .identity .section-heading, .career .section-heading, .workflow .section-heading, .selected-works .section-heading { display: flex; flex-direction: column; align-items: flex-start; }
+.works-heading-row { display: block; }
+.selected-projects .section-heading > .eyebrow, .identity .section-heading > .eyebrow, .career .section-heading > .eyebrow, .workflow .section-heading > .eyebrow, .selected-works .section-heading > .eyebrow { margin-bottom: 14px; padding-top: 0; }
+.selected-projects .section-heading > h2, .identity .section-heading > h2, .career .section-heading > h2, .workflow .section-heading > h2, .selected-works .section-heading > h2 { max-width: 25ch; }
+.selected-projects .section-description, .identity .section-description, .career .section-description, .workflow .section-description, .selected-works .section-description { margin-top: 10px; }
+.projects-list { margin-top: 34px; }
+.identity-layout { margin-top: 36px; }
+.career-list, .workflow-list { margin-top: 32px; }
+.home-work-grid { margin-top: 36px; }
+.folio-index a { grid-template-columns: 26px minmax(0, 1fr) 16px; align-items: center; }
+.folio-index-arrow { width: 14px; height: 14px; justify-self: end; color: var(--color-muted); transition: transform 180ms var(--ease-out), color 180ms; }
+.folio-index a:hover .folio-index-arrow, .folio-index a:focus-visible .folio-index-arrow { color: var(--gallery-blue); transform: translate(2px, -2px); }
+.exhibition-piece .media-placeholder { background: #fff; }
+.exhibition-piece:first-child .media-real-image { object-fit: cover; object-position: center top; }
+.exhibition-piece:nth-child(2) .media-real-image { object-fit: contain; background: #fff; }
+.projects-list .project-card--unpictured { display: block; padding-block: 24px 30px; }
+.projects-list .project-card--unpictured .project-card-meta { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: clamp(28px, 5vw, 80px); }
+.project-card--unpictured .project-card-meta > .eyebrow { grid-column: 1; grid-row: 1; }
+.projects-list .project-card--unpictured .project-card-meta > h3 { grid-column: 1; grid-row: 2; }
+.project-card--unpictured .project-card-summary { grid-column: 2; grid-row: 2; align-self: center; margin-top: 14px; }
+.project-card--unpictured .project-detail-link { grid-column: 1; grid-row: 3; order: 0; }
+.project-card--unpictured .project-card-tags { grid-column: 2; grid-row: 3; align-self: end; }
+@media (max-width: 767px) {
+  .selected-projects .section-heading > .eyebrow, .identity .section-heading > .eyebrow, .career .section-heading > .eyebrow, .workflow .section-heading > .eyebrow, .selected-works .section-heading > .eyebrow { margin-bottom: 12px; }
+  .projects-list { margin-top: 28px; }
+  .identity-layout, .home-work-grid { margin-top: 30px; }
+  .exhibition-piece .media-placeholder { aspect-ratio: 16 / 10; }
+  .projects-list .project-card--unpictured { padding-block: 18px 24px; }
+  .projects-list .project-card--unpictured .project-card-meta { display: flex; flex-direction: column; }
+  .project-card--unpictured .project-card-summary { margin-top: 12px; }
+  .project-card--unpictured .project-detail-link { order: 4; margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .folio-index-arrow { transition: none; } }
