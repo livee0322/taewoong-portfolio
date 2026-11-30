@@ -51,7 +51,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </Link> : <Link className="project-unpictured" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
           <span className="eyebrow">{project.type}</span>
           <strong>화면 QA<br />UI 컴포넌트</strong>
-          <span>공개 화면 자료 준비 중 · 작업 범위 보기 ↗</span>
+          <span>공개 화면 자료 준비 중 · 작업 범위 보기</span>
         </Link>}
       </div>
       <div className="project-card-meta">
@@ -73,7 +73,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ) : (
           <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
         )}
-        <Link className="project-detail-link" href={`/projects/${project.slug}`}>프로젝트 상세 ↗</Link>
+        <Link className="project-detail-link" href={`/projects/${project.slug}`}>프로젝트 상세</Link>
         <p className="project-card-summary">{project.summary}</p>
         <ul className="project-card-tags" aria-label={`${project.title} 역할`}>
           {project.roles.slice(0, 3).map((role) => <li key={role}>{role}</li>)}
