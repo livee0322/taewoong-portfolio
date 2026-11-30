@@ -30,23 +30,28 @@ export function HomeSections() {
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
-  const heroProject = homeProjects.find((project) => project.thumbnail.src);
+  const heroWorks = content.works.filter((work) => work.published).slice(0, 3);
   const [name, role] = home.hero.eyebrow.split("·").map((part) => part.trim());
 
   return (
     <main>
-      <section className="home-hero page-shell" aria-labelledby="hero-title" data-cms-section="home.hero">
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow" data-reveal>{home.hero.eyebrow}</p>
-          <h1 id="hero-title" data-reveal><Lines value={home.hero.title} manual={home.hero.lineBreaks === "manual"} /></h1>
-          <p className="hero-statement" data-reveal>{home.hero.description}</p>
-          <div className="hero-intro-note"><p>{home.hero.period}</p><p>{home.hero.disciplines}</p></div>
+      <section className="gallery-hero page-shell" aria-labelledby="hero-title">
+        <div className="gallery-hero-top"><p className="eyebrow">{home.hero.eyebrow}</p><p>{home.hero.period}</p></div>
+        <h1 id="hero-title" className="gallery-name" aria-label="TAEWOONG LEE"><span data-reveal>TAEWOONG</span><span data-reveal>LEE<span className="name-period">.</span><span className="hero-index" aria-hidden="true">©</span></span></h1>
+        <div className="gallery-hero-bottom"><p className="gallery-position">{home.hero.title}</p><p>{home.hero.disciplines}</p><a href="#projects" className="gallery-scroll" aria-label="대표 프로젝트로 이동"><span aria-hidden="true">↙</span></a></div>
+        <div className="hero-exhibition" aria-label="대표 작업 미리보기">
+          {heroWorks.map((work, index) => <a className={`exhibition-piece exhibition-piece-${index + 1}`} href="/works" key={work.id} data-reveal data-cursor="VIEW">
+            <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: "wide", caption: work.title, focus: work.focus }} priority={index === 0} />
+            <span className="gallery-hover"><span>{work.category}</span><strong>{work.title}</strong><span>작업 보기 ↗</span></span>
+            <span className="exhibition-caption"><span>0{index + 1}</span><span>{work.category}</span></span>
+          </a>)}
         </div>
-        {heroProject ? <figure className="hero-feature" data-reveal onPointerMove={(event) => { if (event.pointerType !== "mouse") return; const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`); }}>
-          <MediaPlaceholder media={heroProject.thumbnail} priority className="hero-feature-image" />
-          <figcaption><span>01 / Selected project</span><span>{heroProject.title}</span></figcaption>
-        </figure> : null}
-        <a className="hero-scroll-link" href="#projects">대표 작업 살펴보기 <span aria-hidden="true">↓</span></a>
+        <p className="gallery-intro">{home.hero.description}</p>
+      </section>
+
+      <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">
+        <SectionHeading eyebrow={home.projects.eyebrow} title={home.projects.title} description={home.projects.description} />
+        <div className="projects-list">{homeProjects.map((project) => <div data-reveal key={project.id}><ProjectCard project={project} /></div>)}</div>
       </section>
 
       <section id="about" className="identity section page-shell" data-cms-section="home.about">
@@ -56,11 +61,6 @@ export function HomeSections() {
             {capabilities.map((item, index) => <article key={item.id} className="capability-item"><p className="eyebrow">{String(index + 1).padStart(2, "0")}</p><h3>{item.title}</h3><p>{item.description}</p></article>)}
           </div>
         </div>
-      </section>
-
-      <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">
-        <SectionHeading eyebrow={home.projects.eyebrow} title={home.projects.title} description={home.projects.description} />
-        <div className="projects-list">{homeProjects.map((project) => <div data-reveal key={project.id}><ProjectCard project={project} /></div>)}</div>
       </section>
 
       <section id="experience" className="career section page-shell" data-cms-section="home.career">
