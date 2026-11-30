@@ -107,8 +107,8 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
       </section> : project.externalUrl ? <section className="project-gallery page-shell section"><TextLink className="project-live-link" href={project.externalUrl} target="_blank" rel="noreferrer">외부 사이트 보기</TextLink></section> : null}
 
       <nav className="next-project page-shell section" aria-label="프로젝트 이동">
-        <div><p className="eyebrow">Previous project</p><TextLink href={`/projects/${previousProject.slug}`} className="next-project-link">← {previousProject.title}</TextLink></div>
-        <div><p className="eyebrow">Next project</p><TextLink href={`/projects/${nextProject.slug}`} className="next-project-link">{nextProject.title} ↗</TextLink></div>
+        <div><p className="eyebrow">Previous project</p><TextLink href={`/projects/${previousProject.slug}`} className="next-project-link">{previousProject.title}</TextLink></div>
+        <div><p className="eyebrow">Next project</p><TextLink href={`/projects/${nextProject.slug}`} className="next-project-link">{nextProject.title}</TextLink></div>
       </nav>
     </main>
   );
