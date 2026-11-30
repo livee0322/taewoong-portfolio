@@ -661,3 +661,9 @@ ul, ol { margin: 0; padding: 0; }
 .media-lightbox p { margin-top: .5rem; font-size: .8125rem; }
 .media-lightbox-close { position: absolute; top: .5rem; right: .75rem; min-height: 2.5rem; border: 0; background: transparent; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .media-lightbox[open] { animation: page-in 260ms var(--ease-out) both; } }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-feature { position: relative; isolation: isolate; }
+  .hero-feature::after { position: absolute; z-index: 2; inset: 0 0 2.25rem; pointer-events: none; content: ""; background: radial-gradient(280px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(255 255 255 / 17%), transparent 70%); opacity: 0; transition: opacity 300ms ease; }
+  .hero-feature:hover::after { opacity: 1; }
+}
