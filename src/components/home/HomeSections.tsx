@@ -46,7 +46,7 @@ export function HomeSections() {
             <p className="gallery-position">{home.hero.title}</p>
             <p className="folio-description">{home.hero.description}</p>
             <nav className="folio-index" aria-label="프로젝트 목차">
-              {homeProjects.map((project) => <a href={`/projects/${project.slug}`} key={project.id}><span>{project.number}</span><span>{project.title}</span><span className="index-rule" aria-hidden="true" /></a>)}
+              {homeProjects.map((project) => <a href={`/projects/${project.slug}`} key={project.id}><span>{project.number}</span><span>{project.title}</span><svg className="folio-index-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></a>)}
             </nav>
           </div>
         </div>
