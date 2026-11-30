@@ -652,3 +652,12 @@ ul, ol { margin: 0; padding: 0; }
 }
 @keyframes page-out { to { opacity: .55; } }
 @keyframes page-in { from { opacity: .55; transform: translateY(8px); } }
+
+.media-zoom-trigger { position: absolute; z-index: 3; right: .75rem; bottom: .75rem; min-height: 2.75rem; padding: .55rem .85rem; border: 1px solid rgb(0 0 0 / 15%); background: rgb(255 255 255 / 94%); color: #171717; cursor: zoom-in; font-size: .75rem; }
+.media-zoom-trigger:hover { background: #171717; color: #fff; }
+.media-lightbox { position: fixed; z-index: 100; width: min(94vw, 1440px); max-width: none; max-height: 94svh; margin: auto; padding: 3.5rem 1rem 1rem; border: 0; background: var(--color-bg); color: var(--color-text); }
+.media-lightbox::backdrop { background: rgb(10 10 10 / 86%); }
+.media-lightbox img { display: block; width: 100%; max-height: calc(94svh - 6rem); object-fit: contain; }
+.media-lightbox p { margin-top: .5rem; font-size: .8125rem; }
+.media-lightbox-close { position: absolute; top: .5rem; right: .75rem; min-height: 2.5rem; border: 0; background: transparent; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .media-lightbox[open] { animation: page-in 260ms var(--ease-out) both; } }
