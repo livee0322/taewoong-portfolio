@@ -1,25 +1,11 @@
-import Link from "next/link";
 import type { Project } from "@/types/content";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
-import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
   project: Project;
 };
 
-const LIVBEE_URL = "https://www.livbee.co.kr/?utm_source=portfolio&utm_medium=referral&utm_campaign=taewoong_portfolio&utm_content=livbee_project";
-
-function ExternalLinkIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <rect x="6" y="3" width="7" height="7" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M10.25 8.75v2.5a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5h2.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function ProjectCard({ project }: ProjectCardProps) {
-  const isLivbee = project.slug === "livbee";
   const hasImage = Boolean(project.thumbnail.src);
 
   const media = (
@@ -32,41 +18,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article className={`project-card${hasImage ? "" : " project-card--unpictured"}`}>
-      {hasImage ? <div className="project-card-media" data-cursor="VIEW">
-        {isLivbee ? (
-          <a
-            className={styles.livbeeMediaLink}
-            href={LIVBEE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LIVBEE 서비스로 이동 (새 탭)"
-          >
-            {media}
-
-          </a>
-        ) : <Link className="gallery-project-link" href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`}>
-          {media}
-        </Link>}
-      </div> : null}
+      {hasImage ? <div className="project-card-media">{media}</div> : null}
       <div className="project-card-meta">
         <p className="eyebrow">{project.number} / {project.category} / {project.year}</p>
-        {isLivbee ? (
-          <div className={styles.titleRow}>
-            <h3>{project.title}</h3>
-            <a
-              className={styles.titleLink}
-              href={LIVBEE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LIVBEE 서비스로 이동 (새 탭)"
-              title="LIVBEE 바로가기"
-            >
-              <ExternalLinkIcon />
-            </a>
-          </div>
-        ) : (
-          <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
-        )}
+        <h3>{project.title}</h3>
         <p className="project-card-summary">{project.summary}</p>
         <ul className="project-card-tags" aria-label={`${project.title} 역할`}>
           {project.roles.slice(0, 3).map((role) => <li key={role}>{role}</li>)}

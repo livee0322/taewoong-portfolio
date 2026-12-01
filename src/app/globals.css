@@ -1017,7 +1017,15 @@ html { background: #fff; }
 .identity-layout { margin-top: 36px; }
 .career-list, .workflow-list { margin-top: 32px; }
 .home-work-grid { margin-top: 36px; }
-.home-works-filter { position: static; margin-top: 30px; }
+.home-work-groups { margin-top: 36px; }
+.home-work-category + .home-work-category { margin-top: var(--space-section); }
+.home-work-category-heading { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: end; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border); }
+.home-work-category-heading h3 { font-size: clamp(22px, 2.3vw, 32px); font-weight: 500; letter-spacing: -.04em; }
+.home-work-category-heading > p:last-child { color: var(--color-muted); font-family: var(--folio-mono); font-size: 10px; }
+.home-work-category .home-work-grid { margin-top: 28px; }
+.home-work-card h4 { margin-top: 10px; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.35; letter-spacing: -.035em; }
+.folio-index-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--color-border); font-size: 11px; line-height: 1.5; }
+.folio-index-row > span:first-child { font-family: var(--folio-mono); font-size: 10px; color: var(--gallery-blue); }
 .folio-index a { grid-template-columns: 26px minmax(0, 1fr) 16px; align-items: center; }
 .folio-index-arrow { width: 14px; height: 14px; justify-self: end; color: var(--color-muted); transition: transform 180ms var(--ease-out), color 180ms; }
 .folio-index a:hover .folio-index-arrow, .folio-index a:focus-visible .folio-index-arrow { color: var(--gallery-blue); transform: translate(2px, -2px); }
@@ -1058,8 +1066,9 @@ html { background: #fff; }
   .quote-demo-slots { padding: 24px; }
   .selected-projects .section-heading > .eyebrow, .identity .section-heading > .eyebrow, .career .section-heading > .eyebrow, .workflow .section-heading > .eyebrow, .selected-works .section-heading > .eyebrow { margin-bottom: 12px; }
   .projects-list { margin-top: 28px; }
-  .identity-layout, .home-work-grid { margin-top: 30px; }
-  .home-works-filter { margin-top: 24px; }
+  .identity-layout, .home-work-groups { margin-top: 30px; }
+  .home-work-category-heading { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; }
+  .home-work-category-heading > p:last-child { grid-column: 2; margin-top: 4px; }
   .exhibition-piece .media-placeholder { aspect-ratio: 16 / 10; }
   .projects-list .project-card--unpictured { padding-block: 18px 24px; }
   .projects-list .project-card--unpictured .project-card-meta { display: flex; flex-direction: column; }
