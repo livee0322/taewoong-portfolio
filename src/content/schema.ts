@@ -66,7 +66,7 @@ export type PortfolioSnapshot = {
     works: EditableSection;
     career: EditableSection;
     workflow: EditableSection;
-    contact: EditableSection & { ctaLabel: string; ctaUrl: string; email: string; resumeUrl: string };
+    contact: EditableSection & { ctaLabel: string; ctaUrl: string; email: string; phone: string; resumeUrl: string };
   };
   categories: WorkCategory[];
   works: CmsWork[];

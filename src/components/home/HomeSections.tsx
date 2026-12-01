@@ -113,12 +113,17 @@ export function HomeSections() {
           <div className="contact-copy">
             <p className="eyebrow"><ContactSymbol />{home.contact.eyebrow}</p>
             <h2><Lines value={home.contact.title} /></h2>
-            <p className="contact-intro">{home.contact.description}</p>
+            {home.contact.description ? (
+              <p className="contact-intro">{home.contact.description}</p>
+            ) : null}
           </div>
           <div className="contact-card">
             <p className="contact-name">{name}</p>
             {role ? <p className="contact-role">{role}</p> : null}
             {home.contact.email ? <p className="contact-line"><span>Email</span><a href={`mailto:${home.contact.email}`}>{home.contact.email}</a></p> : null}
+            {home.contact.phone ? (
+              <p className="contact-line"><span>Phone</span><a href={`tel:${home.contact.phone}`}>010-3074-6564</a></p>
+            ) : null}
             <p className="contact-line"><span>GitHub</span><a href="https://github.com/livee0322" target="_blank" rel="noopener noreferrer">github.com/livee0322</a></p>
           </div>
         </div>

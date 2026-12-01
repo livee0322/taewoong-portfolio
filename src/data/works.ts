@@ -84,7 +84,7 @@ export const visualWorks: VisualWork[] = [
   },
   {
     id: "traffic-safety-title",
-    category: "타이틀 및 자막 스타일 제작",
+    category: "유튜브 썸네일",
     title: "교통안전TV - 생활권 안심도로라고 들어봤니?",
     tone: "sand",
     ratio: "wide",
