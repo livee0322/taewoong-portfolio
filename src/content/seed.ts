@@ -108,11 +108,11 @@ export const seedSnapshot: PortfolioSnapshot = {
     },
   },
   categories: [
-    { id: "event-banner", label: "카드뉴스 및 배너", frame: "square", visible: true },
-    { id: "detail-page", label: "상세페이지", frame: "detail", visible: true },
-    { id: "graphic-editorial", label: "그래픽·편집 디자인", frame: "video", visible: true },
     { id: "youtube-thumbnail", label: "유튜브 썸네일", frame: "video", visible: true },
     { id: "caption-title", label: "타이틀 및 자막 스타일 제작", frame: "video", visible: true },
+    { id: "graphic-editorial", label: "그래픽·편집 디자인", frame: "video", visible: true },
+    { id: "detail-page", label: "상세페이지", frame: "detail", visible: true },
+    { id: "event-banner", label: "카드뉴스 및 배너", frame: "square", visible: true },
   ],
   works: visualWorks.map((work) => ({
     ...work,

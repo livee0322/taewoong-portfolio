@@ -13,7 +13,7 @@ export const projects: Project[] = [
     roles: ["Product Planning", "UX/UI", "AI Workflow", "Browser QA", "Project Management"],
     tools: ["Figma", "Asana", "Obsidian", "ChatGPT", "Claude", "Codex", "GitHub", "Vercel"],
     summary:
-      "브랜드·쇼호스트 매칭 플랫폼. 서비스 기획, UI/UX 설계, 브라우저 QA",
+      "직접 기획·운영 중인 브랜드·쇼호스트 매칭 플랫폼. 바이브 코딩 기반 서비스 구축, UI/UX, 마케팅, 브라우저 QA",
     thumbnail: {
       src: "/images/project-captures/livbee-home.webp",
       alt: "LIVBEE 운영 홈페이지의 데스크톱 메인 화면. 쇼핑라이브 모집 배너와 브랜드·출연자 매칭 안내가 보인다.",
@@ -213,11 +213,11 @@ export const projects: Project[] = [
     tools: ["Figma", "Auto Layout", "Component System"],
     summary: "셀러노트(셀러차트) 웹·앱 QA, UI 수정, Figma 컴포넌트 정리",
     thumbnail: {
-      src: "/images/project-captures/sellernote-official.webp",
-      alt: "셀러차트 공식 홈페이지의 파란색 쇼핑백 심볼과 서비스 대표 이미지",
+      src: "/images/project-captures/sellernote-dashboard.png",
+      alt: "셀러차트 서비스 대시보드의 마케팅 배너와 상품 분석 화면",
       ratio: "wide",
       tone: "sand",
-      caption: "셀러차트 · official web visual",
+      caption: "셀러차트 · service dashboard",
       focus: "center",
     },
     detailPageUrl: "/projects/sellernote",
@@ -247,10 +247,10 @@ export const projects: Project[] = [
     type: "업무 자동화 / 웹 도구",
     roles: ["업무 규칙 정리", "계산 흐름", "웹 UI", "출력 검수"],
     tools: ["웹 프로그램", "브라우저 QA", "PDF / Excel"],
-    summary: "규격·소재·수량·후가공 조건에 따른 단가와 견적서 산출. 사내 사용 화면 설계와 검수.",
+    summary: "규격·소재·수량·후가공 조건 입력 시 단가 자동 계산 및 견적서 생성. 사내 견적 업무 자동화 구축",
     thumbnail: {
-      src: "/images/project-captures/outdoor-quotation-home.webp",
-      alt: "COTUSAD 옥외광고 견적 관리 프로그램의 일반 로그인 진입 화면",
+      src: "/images/project-captures/outdoor-quotation-editor.png",
+      alt: "COTUSAD 옥외광고 견적 프로그램의 견적 정보와 품목을 입력하는 작성 화면",
       ratio: "wide",
       tone: "paper",
       caption: "COTUSAD · quotation tool",
