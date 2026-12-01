@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePortfolioContent } from "@/content/ContentProvider";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
@@ -15,18 +16,26 @@ function Lines({ value, manual = true }: { value: string; manual?: boolean }) {
 
 export function HomeSections() {
   const content = usePortfolioContent();
+  const [selectedWorkCategory, setSelectedWorkCategory] = useState<string | null>(null);
   const { home } = content;
   const capabilities = home.about.capabilities.filter((item) => item.visible);
-  const visibleWorkCategories = new Set(content.categories.filter((category) => category.visible).map((category) => category.label));
+  const workCategories = content.categories.filter((category) =>
+    category.visible && content.works.some((work) => work.published && work.category === category.label),
+  );
+  const visibleWorkCategories = new Set(workCategories.map((category) => category.label));
   const curatedWorkIds = ["ocean-content-thumbnail", "traffic-safety-title", "safe-tv-event", "shopping-live-banner"];
   const curatedWorkOrder = new Map(curatedWorkIds.map((id, index) => [id, index]));
   const homeWorks = content.works
-    .filter((work) => work.published && visibleWorkCategories.has(work.category))
+    .filter((work) =>
+      work.published
+      && visibleWorkCategories.has(work.category)
+      && (!selectedWorkCategory || work.category === selectedWorkCategory),
+    )
     .sort((a, b) => (curatedWorkOrder.get(a.id) ?? curatedWorkIds.length) - (curatedWorkOrder.get(b.id) ?? curatedWorkIds.length));
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
-  const [name, role] = home.hero.eyebrow.split("·").map((part) => part.trim());
+  const [name, role] = home.hero.eyebrow.split("��").map((part) => part.trim());
 
   return (
     <main>
@@ -40,7 +49,7 @@ export function HomeSections() {
           <div className="folio-introduction">
             <p className="gallery-position">{home.hero.title}</p>
             {home.hero.description ? <p className="folio-description">{home.hero.description}</p> : null}
-            <nav className="folio-index" aria-label="프로젝트 목차">
+            <nav className="folio-index" aria-label="������Ʈ ����">
               {homeProjects.map((project) => <a href={`/projects/${project.slug}`} key={project.id}><span>{project.number}</span><span>{project.title}</span><svg className="folio-index-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></a>)}
             </nav>
           </div>
@@ -69,12 +78,26 @@ export function HomeSections() {
 
       <section id="workflow" className="workflow section page-shell" data-cms-section="home.workflow">
         <SectionHeading eyebrow={home.workflow.eyebrow} title={home.workflow.title} description={home.workflow.description} />
-        <div className="workflow-list">{content.workflow.filter((item) => item.visible).map((item) => <article className="workflow-item" key={item.id}><h3>{item.title}</h3><p>{item.description}</p><p className="workflow-tools">{item.tools.join(" · ")}</p></article>)}</div>
+        <div className="workflow-list">{content.workflow.filter((item) => item.visible).map((item) => <article className="workflow-item" key={item.id}><h3>{item.title}</h3><p>{item.description}</p><p className="workflow-tools">{item.tools.join(" �� ")}</p></article>)}</div>
       </section>
 
       <section id="works" className="selected-works section page-shell" data-cms-section="home.works">
         <div className="works-heading-row"><SectionHeading eyebrow={home.works.eyebrow} title={home.works.title} description={home.works.description} /></div>
-        <div className="home-work-grid">
+        <nav className="works-filter home-works-filter" aria-label="���� �۾� ī�װ���">
+          <button type="button" aria-pressed={selectedWorkCategory === null} onClick={() => setSelectedWorkCategory(null)}>��ü</button>
+          {workCategories.map((category) => (
+            <button
+              type="button"
+              key={category.id}
+              aria-pressed={selectedWorkCategory === category.label}
+              onClick={() => setSelectedWorkCategory(category.label)}
+            >
+              {category.label}
+            </button>
+          ))}
+          <span className="works-filter-count" aria-live="polite">{String(homeWorks.length).padStart(2, "0")} works</span>
+        </nav>
+        <div className="home-work-grid" aria-live="polite">
           {homeWorks.map((work, index) => {
             const isOriginalArtwork = work.src.startsWith("/images/commerce-archive/");
             return <article className={`home-work-card${isOriginalArtwork ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
@@ -103,3 +126,4 @@ export function HomeSections() {
     </main>
   );
 }
+

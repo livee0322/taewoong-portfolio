@@ -215,7 +215,7 @@ ul, ol { margin: 0; padding: 0; }
 .career-route { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-8); border-top: 1px solid var(--color-text); }
 .career-route span { display: flex; min-height: 4rem; align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); color: var(--color-muted); font-size: clamp(0.9375rem, 1.2vw, 1.125rem); }
 .career-route span + span { border-left: 1px solid var(--color-border); }
-.career-route span + span::before { content: "→"; margin-right: 0.75rem; color: var(--color-soft); }
+.career-route span + span::before { content: "��"; margin-right: 0.75rem; color: var(--color-soft); }
 .career-list { margin-top: var(--space-12); list-style: none; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
 .career-item { display: grid; grid-template-columns: 2.4fr 2fr 4fr; gap: 24px; padding-block: var(--space-6); }
 .career-item + .career-item { border-top: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent); }
@@ -1017,6 +1017,7 @@ html { background: #fff; }
 .identity-layout { margin-top: 36px; }
 .career-list, .workflow-list { margin-top: 32px; }
 .home-work-grid { margin-top: 36px; }
+.home-works-filter { position: static; margin-top: 30px; }
 .folio-index a { grid-template-columns: 26px minmax(0, 1fr) 16px; align-items: center; }
 .folio-index-arrow { width: 14px; height: 14px; justify-self: end; color: var(--color-muted); transition: transform 180ms var(--ease-out), color 180ms; }
 .folio-index a:hover .folio-index-arrow, .folio-index a:focus-visible .folio-index-arrow { color: var(--gallery-blue); transform: translate(2px, -2px); }
@@ -1058,9 +1059,11 @@ html { background: #fff; }
   .selected-projects .section-heading > .eyebrow, .identity .section-heading > .eyebrow, .career .section-heading > .eyebrow, .workflow .section-heading > .eyebrow, .selected-works .section-heading > .eyebrow { margin-bottom: 12px; }
   .projects-list { margin-top: 28px; }
   .identity-layout, .home-work-grid { margin-top: 30px; }
+  .home-works-filter { margin-top: 24px; }
   .exhibition-piece .media-placeholder { aspect-ratio: 16 / 10; }
   .projects-list .project-card--unpictured { padding-block: 18px 24px; }
   .projects-list .project-card--unpictured .project-card-meta { display: flex; flex-direction: column; }
   .project-card--unpictured .project-card-summary { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .folio-index-arrow { transition: none; } }
+
