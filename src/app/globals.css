@@ -1229,11 +1229,35 @@ html, body { background: #fff; }
   .home-context-band .capability-item, .home-context-band .career-item, .home-context-band .workflow-item { transition: none; }
 }
 
-.folio-home .folio-live-link { grid-column: 2; justify-self: start; display: inline-block; margin-top: 12px; color: var(--gallery-blue); font-size: 14px; }
-.folio-home .folio-live-link:hover { text-decoration: underline; }
 .folio-home .media-placeholder .media-zoom-trigger { inset: 0; width: 100%; height: 100%; padding: 0; opacity: 1; background: transparent; }
 .folio-home .media-zoom-trigger > span { display: none; }
 .folio-home .media-zoom-trigger:is(:hover, :focus-visible) { outline: 1px solid var(--gallery-blue); outline-offset: -1px; }
 .folio-home .media-placeholder:has(.media-zoom-trigger):hover .media-real-image { transform: none; }
 .folio-home .media-detail + .media-lightbox img { max-height: none; }
 body:has(.folio-home dialog[open]) { overflow: hidden; }
+
+.book-cover, .book-end section { container-type: inline-size; display: grid; align-content: center; }
+.book-cover { min-height: calc(86svh - 81px); padding-block: 6vw; border-bottom: 1px solid var(--color-border); }
+.book-cover h1, .book-end h2 {
+  margin-left: -.045em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: .91;
+  white-space: nowrap;
+}
+.book-cover h1 { font-size: 14.55cqw; color: #101114; }
+.book-cover h1 span { display: block; }
+.book-cover h1 span:last-child { color: var(--gallery-blue); }
+.book-end { background: var(--gallery-blue); color: white; }
+.book-end section { min-height: 72svh; padding-block: clamp(64px, 9vw, 150px); gap: clamp(48px, 7vw, 110px); }
+.book-end h2 { font-size: 16.75cqw; color: inherit; }
+.book-contacts { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid #ffffff80; padding-top: 24px; font-size: clamp(17px, 1.7vw, 26px); letter-spacing: -.025em; }
+.book-contacts a:hover { text-decoration: underline; }
+.book-contacts a:focus-visible { outline-color: white; }
+@media (max-width: 767px) {
+  .book-cover { min-height: calc(72svh - 69px); }
+  .book-end section { min-height: 62svh; }
+  .book-contacts { flex-direction: column; gap: 8px; }
+  .book-contacts p { margin-bottom: 14px; }
+}

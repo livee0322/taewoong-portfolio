@@ -28,9 +28,6 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         <p className="eyebrow">{project.number} / {project.category}</p>
         <h3>{project.title}</h3>
         <p className="project-card-summary">{project.summary}</p>
-        {project.slug === "livbee" && project.externalUrl && (
-          <a className="folio-live-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">LIVBEE 바로가기 ↗</a>
-        )}
       </div>
     </article>
   );
