@@ -58,10 +58,10 @@ export const seedSnapshot: PortfolioSnapshot = {
   home: {
     hero: {
       eyebrow: "이태웅 · 디자이너",
-      title: "상세페이지·콘텐츠 제작부터 쇼핑라이브, 웹·앱 UI/UX 및 QA까지.",
+      title: "문제를 정리하고, 화면으로 만들고, 직접 검증합니다.",
       description: "",
-      period: "2019 — NOW",
-      disciplines: "기획 · 디자인 · 콘텐츠 · 커머스",
+      period: "2019 — 현재",
+      disciplines: "기획 · UI/UX · QA",
       lineBreaks: "auto",
     },
     about: {
@@ -70,10 +70,10 @@ export const seedSnapshot: PortfolioSnapshot = {
       description: "",
       image: aboutImage,
       capabilities: [
-        { id: "design", title: "Design", description: "매뉴얼 · DVD 커버 · 제안서 포스터 · 이벤트/대판 배너 · 카드뉴스", visible: true },
-        { id: "content", title: "Content", description: "유튜브 썸네일 · 영상 타이틀/자막 · 보도자료 이미지 · 일러스트 캐릭터", visible: true },
-        { id: "commerce", title: "Commerce", description: "상세페이지 · 프로모션 배너 · 쇼핑라이브 이미지 · 제품 촬영", visible: true },
-        { id: "product", title: "Product", description: "UI/UX · 화면 QA · Figma 컴포넌트 · 서비스 기획 · 개발 협업", visible: true },
+        { id: "design", title: "시각 디자인", description: "매뉴얼 · DVD 커버 · 제안서 포스터 · 이벤트/대판 배너 · 카드뉴스", visible: true },
+        { id: "content", title: "콘텐츠", description: "유튜브 썸네일 · 영상 타이틀/자막 · 보도자료 이미지 · 일러스트 캐릭터", visible: true },
+        { id: "commerce", title: "커머스", description: "상세페이지 · 프로모션 배너 · 쇼핑라이브 이미지 · 제품 촬영", visible: true },
+        { id: "product", title: "서비스 기획", description: "UI/UX · 화면 QA · Figma 컴포넌트 · 서비스 기획 · 개발 협업", visible: true },
       ],
     },
     projects: {
@@ -93,12 +93,12 @@ export const seedSnapshot: PortfolioSnapshot = {
     },
     workflow: {
       eyebrow: "Workflow",
-      title: "업무 활용 툴",
+      title: "업무 방식 및 도구",
       description: "",
     },
     contact: {
       eyebrow: "Contact",
-      title: "THANK YOU",
+      title: "연락처",
       description: "",
       ctaLabel: "작업 모음 보기",
       ctaUrl: "/works",
@@ -127,10 +127,10 @@ export const seedSnapshot: PortfolioSnapshot = {
     {
       id: "livbee-personal",
       entryType: "personal-project",
-      period: "Personal project",
+      period: "개인 프로젝트",
       company: "LIVBEE",
-      team: "Product",
-      position: "Product",
+      team: "서비스 기획",
+      position: "서비스 기획",
       role: "서비스 기획 · UI/UX · 브라우저 QA",
       description: "",
       highlights: [],
@@ -138,10 +138,10 @@ export const seedSnapshot: PortfolioSnapshot = {
     },
   ],
   workflow: [
-    { id: "planning", title: "기획", description: "목적·우선순위 정의, 작업 범위 설정", tools: ["Asana", "Obsidian", "ChatGPT"], visible: true },
-    { id: "production", title: "제작", description: "채널 규격별 디자인·촬영·영상 편집", tools: ["Figma", "Photoshop", "Illustrator", "Premiere Pro"], visible: true },
-    { id: "collaboration", title: "협업", description: "개발·MD·촬영팀 시안 및 수정 공유", tools: ["Figma", "Asana", "GitHub"], visible: true },
-    { id: "review", title: "검토", description: "PC·모바일 실환경 화면·동선 QA", tools: ["Browser QA", "Vercel", "Figma"], visible: true },
+    { id: "planning", title: "기획", description: "문제 정의 · 우선순위 · 작업 범위", tools: ["Asana", "Obsidian", "ChatGPT"], visible: true },
+    { id: "production", title: "제작", description: "화면 설계 · 콘텐츠 제작 · 직접 구현", tools: ["Figma", "Photoshop", "Illustrator", "Premiere Pro"], visible: true },
+    { id: "collaboration", title: "협업", description: "개발·MD·촬영팀 시안 및 수정사항 공유", tools: ["Figma", "Asana", "GitHub"], visible: true },
+    { id: "review", title: "검토", description: "PC·모바일 화면 · 동선 QA", tools: ["Browser QA", "Vercel", "Figma"], visible: true },
   ],
   assets: [aboutImage, ...projectAssets, ...workAssets].filter((asset, index, all) => all.findIndex((item) => item.src === asset.src) === index),
 };

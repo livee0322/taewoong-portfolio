@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const navigation = [
-  { href: "/#projects", label: "대표 작업" },
+  { href: "/#projects", label: "주요 프로젝트" },
   { href: "/#works", label: "작업 모음" },
   { href: "/#about", label: "소개" },
   { href: "/#experience", label: "경력" },

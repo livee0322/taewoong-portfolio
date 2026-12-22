@@ -35,6 +35,7 @@ export type Project = {
   roles: string[];
   tools: string[];
   summary: string;
+  caseStudy?: { role: string; period: string; contribution: string; problem: string; solution: string; result: string };
   thumbnail: ProjectMedia;
   /** Optional representative image for the one-page portfolio, preserving the detail page's own hero. */
   homeThumbnail?: ProjectMedia;

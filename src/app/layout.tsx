@@ -8,10 +8,10 @@ import { CmsPreviewBridge } from "@/content/CmsPreviewBridge";
 
 export const metadata: Metadata = {
   title: {
-    default: "TAEWOONG LEE — Planning, Design, Content, Commerce",
+    default: "TAEWOONG LEE — 기획 · UI/UX · QA",
     template: "%s — TAEWOONG LEE",
   },
-  description: "상세페이지와 배너부터 촬영, 영상, 쇼핑라이브, 서비스 기획과 QA까지 직접 해온 이태웅의 포트폴리오.",
+  description: "문제 정의, 화면 설계, 직접 구현과 QA. 이태웅 포트폴리오.",
 };
 
 export const viewport: Viewport = {
