@@ -29,7 +29,12 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
           <p className="project-subtitle">{project.subtitle}</p>
           <p className="project-summary">{project.summary}</p>
         </div>
-        {project.thumbnail.src ? <MediaPlaceholder media={project.thumbnail} priority className="project-hero-media" fitToOrientation={project.slug === "shopping-live"} /> : <div className="project-unpictured project-hero-unpictured">
+        {project.thumbnail.src ? <MediaPlaceholder media={project.thumbnail} priority className="project-hero-media" fitToOrientation={project.slug === "shopping-live"} /> : project.slug === "outdoor-quotation" ? <div className="quote-demo-slots" aria-label="견적 프로그램의 공개용 데모 화면 구성">
+          <p className="eyebrow">Demo / 예시 데이터</p>
+          <div><span>01</span><strong>규격 · 소재 · 수량 · 후가공</strong><small>입력 화면 캡처 슬롯</small></div>
+          <div><span>02</span><strong>계산 결과 → 견적서</strong><small>출력 화면 캡처 슬롯</small></div>
+          <p>사내 단가와 거래처 정보는 제외한 뒤 실제 데모 캡처로 교체합니다.</p>
+        </div> : <div className="project-unpictured project-hero-unpictured">
           <span className="eyebrow">{project.type}</span>
           <strong>웹·앱 QA<br />UI 컴포넌트</strong>
           <span>공개 가능한 화면 자료 없음</span>
@@ -70,12 +75,13 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
       {project.gallery.length ? <section className="project-gallery page-shell section" aria-labelledby="gallery-title">
         <div className="gallery-heading">
           <p className="eyebrow">Selected material</p>
-          <h2 id="gallery-title">{project.slug === "livbee" ? "PC와 모바일에서 달라지는 화면 구성" : "확인 가능한 작업 화면"}</h2>
+          <h2 id="gallery-title">{project.slug === "livbee" ? "탐색에서 매칭까지 이어지는 운영 화면" : "확인 가능한 작업 화면"}</h2>
           {project.slug === "livbee" ? (
-            <p className="gallery-note">메인·커뮤니티의 PC/모바일 화면을 나란히 비교합니다. 정보 순서와 탐색 위치가 어떻게 달라지는지 확인할 수 있습니다.</p>
+            <p className="gallery-note">메인·커뮤니티의 반응형 화면과 실제 운영 중인 쇼호스트 프로필·브랜드 공고 상세. 조건을 확인한 뒤 제안과 지원으로 이어지는 동선을 담았습니다.</p>
           ) : null}
         </div>
         {project.slug === "livbee" ? (
+          <>
           <div className="responsive-pairs">
             <article className="responsive-pair" data-reveal>
               <div className="responsive-pair-copy"><p className="eyebrow">01 / Main</p><h3>넓은 탐색 화면과 한 손의 탐색 흐름</h3><p>데스크톱의 좌측 탐색과 콘텐츠 영역을 모바일 상단 정보·하단 내비게이션으로 재배치.</p></div>
@@ -88,6 +94,15 @@ export function ProjectDetail({ slug }: ProjectDetailProps) {
               <figure className="pair-mobile"><MediaPlaceholder media={project.gallery[2]} /><figcaption>Community · Mobile</figcaption></figure>
             </article>
           </div>
+          <div className="livbee-operational-screens" aria-label="실제 운영 중인 매칭 화면">
+            {project.gallery.slice(3).map((media, index) => (
+              <article className="livbee-operational-screen" data-reveal key={media.caption}>
+                <div className="livbee-operational-copy"><p className="eyebrow">0{index + 3} / Live screen</p><h3>{index === 0 ? "쇼호스트의 이력에서 제안까지" : "브랜드 조건에서 지원까지"}</h3><p>{index === 0 ? "경력·출연 이력·대표 영상과 문의 동선을 하나의 웹 프로필로 정리." : "모집 역할·출연료·일정·조건을 먼저 확인하고 지원 흐름으로 연결."}</p></div>
+                <figure><MediaPlaceholder media={media} fit="contain" /><figcaption>{media.caption} · <a href={media.src} target="_blank" rel="noreferrer">캡처 원본 보기</a></figcaption></figure>
+              </article>
+            ))}
+          </div>
+          </>
         ) : (
           <div className="project-gallery-grid">
             {project.gallery.map((media) => (

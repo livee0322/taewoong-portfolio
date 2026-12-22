@@ -1,6 +1,24 @@
 import type { VisualWork } from "@/types/content";
 
 export const visualWorks: VisualWork[] = [
+  ...[2, 3, 4, 5, 6].map((part): VisualWork => ({
+    id: `recycle-bin-detail-${String(part).padStart(2, "0")}`,
+    category: "상세페이지",
+    title: `분리수거함 상세페이지 · ${String(part - 1).padStart(2, "0")} / 05`,
+    description: "생활용품의 구조와 사용 장면을 차례로 보여주는 상세페이지 원본 시안.",
+    year: "2022–2024", context: "라원인터내셔날", role: "상세페이지 디자인",
+    tone: "paper", ratio: "detail", src: `/images/commerce-archive/recycle-bin-detail-${String(part).padStart(2, "0")}.png`,
+    alt: `분리수거함 상세페이지의 ${part - 1}번째 세로 원본 시안`,
+  })),
+  {
+    id: "product-box-artwork",
+    category: "그래픽·편집 디자인",
+    title: "제품 박스 아트웍",
+    description: "제품 패키지의 인쇄 면과 정보 배치를 확인하는 아트웍 시안.",
+    year: "2020–2021", context: "올인닷컴 · 이노스TV", role: "패키지 아트웍",
+    tone: "paper", ratio: "square", src: "/images/commerce-archive/product-box-artwork.png",
+    alt: "TV 제품 박스의 접지선과 인쇄 디자인이 함께 보이는 패키지 아트웍 시안",
+  },
   {
     id: "ocean-content-thumbnail",
     category: "유튜브 썸네일",
@@ -18,24 +36,6 @@ export const visualWorks: VisualWork[] = [
     ratio: "wide",
     src: "/images/selected-works/traffic-safety-motorcycle-thumbnail.jpg",
     alt: "오토바이를 탄 두 인물과 안전한가 로고가 있는 교통안전 콘텐츠 썸네일",
-  },
-  {
-    id: "innos-tv-showroom-thumbnail",
-    category: "유튜브 썸네일",
-    title: "이노스TV 전시장 최초 공개",
-    tone: "sand",
-    ratio: "wide",
-    src: "/images/selected-works/innos-tv-showroom-reveal-thumbnail.jpg",
-    alt: "이노스 전시장 건물 외관과 이노스TV 전시장 최초공개 문구가 있는 유튜브 썸네일",
-  },
-  {
-    id: "tv-purchase-thumbnail",
-    category: "유튜브 썸네일",
-    title: "TV 구매하실분? 이 영상 반드시 보셔야합니다",
-    tone: "stone",
-    ratio: "wide",
-    src: "/images/selected-works/tv-purchase-knowhow-thumbnail.jpg",
-    alt: "TV 전시장과 진행자 두 명, TV 구매 관련 문구가 들어간 유튜브 썸네일",
   },
   {
     id: "safety-ga-sister-thumbnail",
@@ -84,7 +84,7 @@ export const visualWorks: VisualWork[] = [
   },
   {
     id: "traffic-safety-title",
-    category: "타이틀 및 자막 스타일 제작",
+    category: "유튜브 썸네일",
     title: "교통안전TV - 생활권 안심도로라고 들어봤니?",
     tone: "sand",
     ratio: "wide",
@@ -289,15 +289,6 @@ export const visualWorks: VisualWork[] = [
     ratio: "wide",
     src: "/images/selected-works/quantum-mini-led-campaign-banner.jpg",
     alt: "야경 도시 화면이 담긴 TV와 미니 LED 문구가 있는 캠페인 배너",
-  },
-  {
-    id: "product-detail",
-    category: "상세페이지",
-    title: "로컬 디밍 기술로 밝고 더 선명하게",
-    tone: "paper",
-    ratio: "detail",
-    src: "/images/selected-works/tv-product-detail.jpg",
-    alt: "TV 화면의 밝기와 CPU, 해상도를 설명하는 세로형 상세페이지",
   },
   {
     id: "rawon-recycle-bin-detail",
