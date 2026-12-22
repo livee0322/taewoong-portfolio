@@ -1184,36 +1184,11 @@ html, body { background: #fff; }
 .home-contact-band .contact-line a { border-color: #c9d4e8; transition: color 180ms, border-color 180ms; }
 .home-contact-band .contact-line a:hover { border-color: var(--gallery-blue); }
 
-.media-hover-caption { display: none; }
-[data-gallery-hover="true"] .media-real-image { transform: none !important; }
 @media (hover: hover) and (pointer: fine) {
-  .media-hover-caption { position: absolute; z-index: 3; inset: 0; display: flex; align-items: flex-end; padding: clamp(20px, 4%, 52px); overflow: hidden; opacity: 0; pointer-events: none; color: #fff; background: rgb(9 13 20 / 88%); transition: opacity 320ms ease; }
-  .media-hover-caption::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(154 181 255 / 21%), transparent 74%); pointer-events: none; }
-  .media-hover-caption-inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 100%; transform: translateY(16px); opacity: 0; transition: transform 500ms var(--ease-out), opacity 350ms ease; }
-  .media-hover-caption-inner::before { content: ""; width: 38px; height: 2px; background: #a8bbff; transform: scaleX(0); transform-origin: left; transition: transform 480ms var(--ease-out); }
-  .media-hover-label { color: #d6dfff; font-size: 13px; line-height: 1.5; }
-  .media-hover-caption strong { font-weight: 500; color: #fff; font-size: clamp(19px, 2.3vw, 36px); line-height: 1.25; letter-spacing: -.035em; overflow-wrap: anywhere; }
-  .media-hover-description { color: #e3e7ef; font-size: 15px; line-height: 1.6; max-width: 46ch; overflow-wrap: anywhere; }
-  .project-card--featured .media-hover-caption strong, .featured-work-showcase .media-hover-caption strong { font-size: clamp(28px, 3.6vw, 55px); }
-  .project-card--featured .media-hover-caption, .featured-work-showcase .media-hover-caption { align-items: center; }
-  .home-work-category--detail .media-hover-caption { align-items: center; padding: 16px; }
-  .home-work-category--detail .media-hover-caption strong { font-size: clamp(16px, 1.8vw, 26px); }
-  [data-gallery-hover="true"]:hover .media-hover-caption { opacity: 1; }
-  [data-gallery-hover="true"]:hover .media-hover-caption-inner { transform: none; opacity: 1; }
-  [data-gallery-hover="true"]:hover .media-hover-caption-inner::before { transform: none; }
   .home-context-band .capability-item, .home-context-band .career-item, .home-context-band .workflow-item { transition: background-color 230ms, color 230ms; }
   .home-context-band .capability-item:hover, .home-context-band .career-item:hover, .home-context-band .workflow-item:hover { background-color: #e9eef7; }
   .home-context-band .capability-item:hover h3, .home-context-band .career-item:hover h3, .home-context-band .workflow-item:hover h3 { color: var(--gallery-blue); }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-card--featured .media-hover-caption::after, .featured-work-showcase .media-hover-caption::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 33%, rgb(220 232 255 / 7%) 49%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
-  .project-card--featured [data-gallery-hover="true"]:hover .media-hover-caption::after, .featured-work-showcase [data-gallery-hover="true"]:hover .media-hover-caption::after { animation: gallery-reflection 850ms var(--ease-out) both; }
-  [data-gallery-focus="true"] { cursor: none; }
-  .gallery-cursor { display: grid; place-items: center; position: fixed; z-index: 200; top: 0; left: 0; width: 40px; height: 40px; margin: -20px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 85%); background: rgb(255 255 255 / 8%); opacity: 0; pointer-events: none; transition: opacity 150ms ease; will-change: transform; }
-  .gallery-cursor::before { content: ""; width: 5px; height: 5px; background: #fff; border-radius: 50%; }
-  .gallery-cursor[data-active="true"] { opacity: 1; }
-}
-@keyframes gallery-reflection { to { transform: translateX(110%); } }
 @media (max-width: 767px) {
   .folio-introduction { padding-left: 18px; }
   .gallery-name { font-size: clamp(46px, 13vw, 60px); }
@@ -1224,8 +1199,6 @@ html, body { background: #fff; }
   .home-contact-band .contact-ending h2 { font-size: clamp(48px, 13vw, 72px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .media-hover-caption, .media-hover-caption-inner, .media-hover-caption-inner::before { transition: none; transform: none; }
-  .media-hover-caption::before { display: none; }
   .home-context-band .capability-item, .home-context-band .career-item, .home-context-band .workflow-item { transition: none; }
 }
 
@@ -1299,4 +1272,37 @@ body:has(.folio-home dialog[open]) { overflow: hidden; }
 @media(prefers-reduced-motion:reduce) {
   .cover-type h1 span,.folio-home .projects-list .project-card--featured .project-card-media .livbee-directory-capture { animation:none; }
   .reel-scene,.reel-scene > div,.reel-track i { transition:none; }
+}
+
+/* Keep touch previews unobstructed. The original opens on the first tap. */
+@media (hover:hover) and (pointer:fine) {
+  .folio-home .media-placeholder .media-zoom-trigger:has(.work-caption) {
+    justify-content:flex-end;
+    align-items:stretch;
+    padding:clamp(18px,2.3vw,36px);
+    background:rgb(0 0 0 / 66%);
+    color:white;
+    opacity:0;
+    transition:opacity 320ms ease;
+  }
+  .folio-home .media-placeholder .media-zoom-trigger:has(.work-caption):is(:hover,:focus-visible) { opacity:1; }
+  .folio-home .media-zoom-trigger > .work-caption {
+    display:grid;
+    text-align:left;
+    gap:7px;
+    line-height:1.45;
+    letter-spacing:-.025em;
+    font-size:clamp(15px,1.2vw,19px);
+    transform:translateY(9px);
+    transition:transform 380ms var(--ease-out);
+  }
+  .folio-home .work-caption strong { font-size:clamp(19px,1.8vw,30px); line-height:1.25; font-weight:600; }
+  .folio-home .media-zoom-trigger:is(:hover,:focus-visible) .work-caption { transform:none; }
+  .folio-home .media-placeholder:has(.work-caption) .media-real-image { transition:scale 540ms var(--ease-out); }
+  .folio-home .media-placeholder:has(.media-zoom-trigger:is(:hover,:focus-visible)) .media-real-image { scale:1.028; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .folio-home .media-placeholder .media-zoom-trigger:has(.work-caption),
+  .folio-home .media-zoom-trigger > .work-caption,
+  .folio-home .media-placeholder:has(.work-caption) .media-real-image { transition:none; transform:none; scale:none !important; }
 }

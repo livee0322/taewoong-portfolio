@@ -15,7 +15,7 @@ type MediaPlaceholderProps = {
   /** When true, a portrait-oriented source image is shown uncropped (contain) instead of being cover-cropped to the frame. Landscape/square sources are unaffected. */
   fitToOrientation?: boolean;
   zoom?: boolean;
-  hoverCaption?: { label: string; title: string; description?: string };
+  hoverCaption?: { label: string; title: string };
   imageSizes?: string;
 };
 
@@ -60,7 +60,6 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
       className={`media-placeholder${source ? " has-source" : ""} media-${media.ratio} tone-${media.tone} ${className}`}
       {...(!source ? { role: "img", "aria-label": description } : {})}
       data-priority={priority ? "true" : undefined}
-      data-gallery-hover={source && hoverCaption && !zoom ? "true" : undefined}
     >
       {source ? (
         <SafeImage
@@ -74,16 +73,14 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
           onLoad={handleLoad}
         />
       ) : null}
-      {source && hoverCaption && !zoom ? (
-        <div className="media-hover-caption" aria-hidden="true">
-          <div className="media-hover-caption-inner">
-            <span className="media-hover-label">{hoverCaption.label}</span>
-            <strong>{hoverCaption.title}</strong>
-            {hoverCaption.description ? <span className="media-hover-description">{hoverCaption.description}</span> : null}
-          </div>
-        </div>
-      ) : null}
-      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}><span className="zoom-title">{title}</span><span className="zoom-action">크게 보기</span></button> : null}
+      {source && zoom && (
+        <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}>
+          {hoverCaption ? <span className="work-caption" aria-hidden="true">
+            <strong>{hoverCaption.label}</strong>
+            <span>{hoverCaption.title}</span>
+          </span> : <><span className="zoom-title">{title}</span><span className="zoom-action">크게 보기</span></>}
+        </button>
+      )}
       <div className="media-placeholder-grid" aria-hidden="true" />
       <div className="media-placeholder-mark" aria-hidden="true">
         <span>TL</span>
