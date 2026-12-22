@@ -1,6 +1,7 @@
 "use client";
 
 import { usePortfolioContent } from "@/content/ContentProvider";
+import { WorkCover } from "./WorkCover";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -26,9 +27,7 @@ export function HomeSections() {
 
   return (
     <main className="folio-home">
-      <section className="book-cover page-shell" aria-labelledby="hero-title">
-        <h1 id="hero-title"><span>TAEWOONG’S</span>{" "}<span>PORTFOLIO.</span></h1>
-      </section>
+      <WorkCover />
 
       <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">
         <SectionHeading eyebrow={home.projects.eyebrow} title={home.projects.title} description={home.projects.description} />
@@ -96,7 +95,7 @@ export function HomeSections() {
       <div className="book-end">
         <section id="contact" className="page-shell" data-cms-section="home.contact">
           <h2 data-reveal>{home.contact.title}.</h2>
-          <div className="book-contacts">
+          <div className="book-contacts" data-reveal>
             <p>{name} · {role}</p>
             {home.contact.email && <a href={`mailto:${home.contact.email}`}>{home.contact.email}</a>}
             {phone && <a href={`tel:${phone}`}>{phone.replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3")}</a>}
