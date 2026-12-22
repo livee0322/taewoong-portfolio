@@ -263,7 +263,7 @@ export const projects: Project[] = [
       caption: "COTUSAD · quotation tool",
     },
     detailPageUrl: "/projects/outdoor-quotation",
-    visible: true,
+    visible: false,
     showOnHome: true,
     sortOrder: 5,
     intro: "규격·소재·수량·후가공의 입력 조건을 계산 흐름으로 묶고 견적서 출력을 확인. 실제 거래처와 사내 단가는 공개하지 않습니다.",
