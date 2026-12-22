@@ -11,12 +11,12 @@ export function HomeSections() {
   const content = usePortfolioContent();
   const { home } = content;
   const capabilities = home.about.capabilities.filter((item) => item.visible);
-  const workCategories = content.categories.filter((category) =>
+  const workCategories = [...content.categories, { id: "live-highlights", label: "쇼핑라이브 콘텐츠", frame: "video", visible: true }].filter((category) =>
     category.visible && content.works.some((work) => work.published && work.category === category.label),
   );
   const workGroups = workCategories.map((category) => ({
     ...category,
-    works: content.works.filter((work) => work.published && !work.homeFeatured && work.category === category.label),
+    works: content.works.filter((work) => work.published && !work.homeFeatured && work.category === category.label && (category.id !== "live-highlights" || work.id === "shopping-live-studio")),
   }));
   const featuredWork = content.works.find((work) => work.published && work.homeFeatured);
   const homeProjects = content.projects
@@ -61,7 +61,7 @@ export function HomeSections() {
         <div className="works-heading-row"><SectionHeading eyebrow={home.works.eyebrow} title={home.works.title} description={home.works.description} /></div>
         {featuredWork ? (
           <article className="featured-work-showcase" data-reveal>
-            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} priority fit="contain" hoverCaption={{ label: featuredWork.category, title: featuredWork.title }} zoom />
+            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} priority fit="contain" zoom />
             <div className="featured-work-showcase-copy">
               <p>{featuredWork.category}</p>
               <h3><WorkTitle title={featuredWork.title} /></h3>
@@ -82,7 +82,7 @@ export function HomeSections() {
               {group.works.map((work, workIndex) => {
                 const isOriginalArtwork = work.src.startsWith("/images/commerce-archive/");
                 return <article className={`home-work-card home-work-card--${work.ratio}${isOriginalArtwork ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
-                  <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 1} fit="contain" hoverCaption={{ label: group.label, title: work.description || work.title }} zoom />
+                  <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 1} fit="contain" zoom />
                   <h4><WorkTitle title={work.title} /></h4>
                 </article>;
               })}

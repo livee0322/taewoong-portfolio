@@ -25,8 +25,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
       priority={false}
       fit="contain"
       imageSizes={featured ? "(max-width: 767px) 100vw, (max-width: 1600px) 92vw, 1440px" : undefined}
-      className={project.slug === "livbee" && project.homeThumbnail ? "livbee-directory-capture" : undefined}
-      hoverCaption={{ label: project.title, title: project.slug === "livbee" ? thumbnail.caption.replace("운영 화면 · ", "").replace("LIVBEE · ", "") : project.summary }}
+      className={project.slug === "shopping-live" ? "broadcast-frame" : project.slug === "livbee" && project.homeThumbnail ? "livbee-directory-capture" : undefined}
       zoom
     />
   );

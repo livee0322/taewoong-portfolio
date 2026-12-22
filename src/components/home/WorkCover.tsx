@@ -5,8 +5,8 @@ import Image from "next/image";
 
 const slides = [
   { title: "LIVBEE", caption: "웹·모바일 화면 설계", src: "/images/project-captures/livbee-home.webp" },
-  { title: "바다숲", caption: "영상 썸네일 디자인", src: "/images/selected-works/sea-forest-invitation-thumbnail.jpg" },
-  { title: "쇼핑라이브", caption: "방송 기획·촬영", src: "/images/selected-works/live-commerce-studio.png" },
+  { title: "셀러차트", caption: "대시보드 · 웹 UI 검수", src: "/images/project-captures/sellernote-dashboard.png" },
+  { title: "조립 설명서", caption: "제품 도해 · 편집 디자인", src: "/images/selected-works/laundry-basket-assembly-manual.jpg" },
 ];
 
 export function WorkCover() {
@@ -16,16 +16,10 @@ export function WorkCover() {
   const touch = useRef<[number, number] | null>(null);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const node = cover.current!;
-    const scroll = () => node.style.setProperty("--shift", motion.matches ? "0px" : Math.min(scrollY * .09, 52) + "px");
-    const preference = () => { setPlaying(!motion.matches); scroll(); };
+    const preference = () => setPlaying(!motion.matches);
     preference();
     motion.addEventListener("change", preference);
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => {
-      motion.removeEventListener("change", preference);
-      window.removeEventListener("scroll", scroll);
-    };
+    return () => motion.removeEventListener("change", preference);
   }, []);
   useEffect(() => {
     if (!playing) return;
@@ -41,10 +35,11 @@ export function WorkCover() {
   }
   const current = slides[index];
   return (
+    <>
     <section className="work-cover page-shell" ref={cover} aria-labelledby="hero-title">
       <div className="cover-type">
-        <h1 id="hero-title"><span>TAEWOONG’S</span>{" "}<span>PORTFOLIO.</span></h1>
-        <p>이태웅 <span>서비스 기획 · UI/UX · 콘텐츠 디자인</span></p>
+        <h1 id="hero-title"><span><b>TAEWOONG’S</b></span>{" "}<span><b>PORTFOLIO.</b></span></h1>
+        <p><b>이태웅 <span>서비스 기획 · UI/UX · 콘텐츠 디자인</span></b></p>
       </div>
       <div className="cover-reel" role="group" aria-label="대표 작업 미리보기">
         <div className="reel-stage" onTouchStart={e => {
@@ -58,9 +53,10 @@ export function WorkCover() {
           touch.current = null;
         }}>
           {slides.map((slide, i) => <div key={slide.src} className="reel-scene" aria-hidden={i !== index} data-active={i === index}>
-            <div className={i === 0 ? "reel-desktop" : "reel-print"}>
+            <div className={["reel-desktop", "reel-dashboard", "reel-sheet"][i]}>
               <Image src={slide.src} alt={slide.title + " " + slide.caption} fill unoptimized loading="eager" />
             </div>
+            {i === 2 && <div className="reel-sheet"><Image src="/images/selected-works/cleaning-tool-assembly-manual.jpg" alt="청소 도구 조립 설명서" fill unoptimized loading="eager" /></div>}
             {i === 0 && <div className="reel-phone"><Image src="/images/livbee/main-mobile.png" alt="LIVBEE 모바일 홈" fill unoptimized loading="eager" /></div>}
           </div>)}
         </div>
@@ -73,5 +69,9 @@ export function WorkCover() {
         </div>
       </div>
     </section>
+    <div className="studio-ticker" aria-hidden="true">
+      <div>{[0,1,2,3,4,5].map(n => <span key={n}>PRODUCT PLANNING — UI/UX DESIGN — CONTENT — COMMERCE — QA</span>)}</div>
+    </div>
+    </>
   );
 }

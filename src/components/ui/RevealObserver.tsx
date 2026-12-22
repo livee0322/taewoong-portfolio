@@ -5,52 +5,66 @@ import { usePathname } from "next/navigation";
 
 export function RevealObserver() {
   const pathname = usePathname();
-  const progress = useRef<HTMLDivElement>(null);
-
+  const line = useRef<HTMLDivElement>(null);
+  const cursor = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const animations = new Set<Animation>();
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal], .section-heading h2, .story-section h2, .career-item");
+    const bar = line.current!;
+    const pill = cursor.current!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = matchMedia("(hover:hover) and (pointer:fine)");
+    const targets = document.querySelectorAll<HTMLElement>(".folio-home .project-card-media");
     let observer: IntersectionObserver | undefined;
-    if (!preference.matches && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver((entries) => {
-        if (preference.matches) return;
-        entries.filter(({isIntersecting}) => isIntersecting).forEach(({target}, index) => {
-          observer?.unobserve(target);
-          const title = target.matches("h1, h2, .home-work-category-heading");
-          const animation = target.animate(title ? [
-            { opacity: .35, transform: "translateY(20px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ] : [
-            { opacity: .24, transform: "translateY(28px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ], { duration: title ? 580 : 720, delay: Math.min(index * 55, 165), easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
-          animations.add(animation);
-          void animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
-        });
-      }, { threshold: .1 });
-      targets.forEach((target) => observer?.observe(target));
-    }
-
-    const scroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0})`;
+    const reveal = (node: Element) => {
+      node.classList.remove("curtain-ready");
+      observer?.unobserve(node);
     };
-    const finish = () => { animations.forEach((animation) => animation.cancel()); animations.clear(); };
-    const preferenceChange = () => { if (preference.matches) { observer?.disconnect(); finish(); } };
-    document.addEventListener("focusin", finish);
-    window.addEventListener("scroll", scroll, { passive: true });
-    window.addEventListener("resize", scroll, { passive: true });
-    preference.addEventListener("change", preferenceChange);
-    scroll();
+    const hide = () => { pill.hidden = true; };
+    const setup = () => {
+      hide();
+      observer?.disconnect();
+      targets.forEach(reveal);
+      if (reduce.matches || !window.IntersectionObserver) return;
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+      }, { rootMargin: "0px 0px -4% 0px" });
+      targets.forEach(node => {
+        if (node.getBoundingClientRect().top >= innerHeight) {
+          node.classList.add("curtain-ready");
+          observer!.observe(node);
+        }
+      });
+    };
+    const move = (event: PointerEvent) => {
+      if (!fine.matches || reduce.matches || event.pointerType !== "mouse" ||
+          !(event.target instanceof Element) || !event.target.closest(".folio-home .media-zoom-trigger")) return hide();
+      pill.style.transform = `translate3d(${Math.min(event.clientX + 13, innerWidth - 88)}px,${Math.min(event.clientY + 12, innerHeight - 42)}px,0)`;
+      pill.hidden = false;
+    };
+    const update = () => {
+      hide();
+      const range = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0})`;
+    };
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
+    setup();
+    update();
+    const events = new AbortController();
+    const opts = { signal: events.signal, passive:true };
+    window.addEventListener("scroll", update, opts);
+    window.addEventListener("resize", update, opts);
+    window.addEventListener("blur", hide, opts);
+    document.addEventListener("pointermove", move, opts);
+    document.addEventListener("pointerleave", hide, opts);
+    document.addEventListener("pointerdown", hide, opts);
+    reduce.addEventListener("change", setup, opts);
+    fine.addEventListener("change", hide, opts);
     return () => {
-      observer?.disconnect(); finish();
-      document.removeEventListener("focusin", finish);
-      window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", scroll);
-      preference.removeEventListener("change", preferenceChange);
+      events.abort();
+      resize.disconnect();
+      observer?.disconnect();
+      targets.forEach(reveal);
     };
   }, [pathname]);
-
-  return <div className="reading-progress" ref={progress} aria-hidden="true" />;
+  return <><div className="reading-progress" ref={line} aria-hidden="true" /><div className="view-pill" ref={cursor} hidden aria-hidden="true">VIEW ↗</div></>;
 }
