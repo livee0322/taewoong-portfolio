@@ -14,6 +14,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
       media={project.thumbnail}
       priority={project.sortOrder === 1}
       fit="contain"
+      hoverCaption={{ label: project.category, title: project.title, description: project.summary }}
     />
   );
 
