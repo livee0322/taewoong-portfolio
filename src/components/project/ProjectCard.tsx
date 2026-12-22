@@ -7,13 +7,16 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, featured = false }: ProjectCardProps) {
-  const hasImage = Boolean(project.thumbnail.src);
+  const thumbnail = project.homeThumbnail ?? project.thumbnail;
+  const hasImage = Boolean(thumbnail.src);
 
   const media = (
     <MediaPlaceholder
-      media={project.thumbnail}
+      media={thumbnail}
       priority={project.sortOrder === 1}
       fit="contain"
+      imageSizes={featured ? "(max-width: 767px) 100vw, (max-width: 1600px) 92vw, 1440px" : undefined}
+      className={project.slug === "livbee" && project.homeThumbnail ? "livbee-directory-capture" : undefined}
       hoverCaption={{ label: project.category, title: project.title, description: project.summary }}
     />
   );

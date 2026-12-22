@@ -1160,6 +1160,8 @@ html, body { background: #fff; }
 .projects-list .project-card--featured .media-placeholder { background: #f5f7fa; border: 1px solid #e0e6ef; }
 .projects-list .project-card-media .media-placeholder { aspect-ratio: 16 / 9; }
 .projects-list > [data-reveal]:nth-child(even) .project-card-media .media-placeholder { aspect-ratio: 16 / 9; }
+.projects-list .project-card--featured .project-card-media .livbee-directory-capture { aspect-ratio: 1215 / 1060; background: #fff; }
+.projects-list .project-card--featured .livbee-directory-capture .media-real-image { background: #fff; }
 
 .home-context-band { margin-top: var(--space-section); padding-bottom: var(--space-section); background: var(--gallery-section-paper); border-block: 1px solid #e1e6ed; }
 .home-context-band .career-item-personal { background: transparent; }

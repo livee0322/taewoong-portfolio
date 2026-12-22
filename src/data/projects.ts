@@ -13,13 +13,20 @@ export const projects: Project[] = [
     roles: ["Product Planning", "UX/UI", "AI Workflow", "Browser QA", "Project Management"],
     tools: ["Figma", "Asana", "Obsidian", "ChatGPT", "Claude", "Codex", "GitHub", "Vercel"],
     summary:
-      "직접 기획·운영 중인 브랜드·쇼호스트 매칭 플랫폼. 바이브 코딩 기반 서비스 구축, UI/UX, 마케팅, 브라우저 QA",
+      "직접 기획·운영 중인 브랜드·쇼호스트 매칭 플랫폼. 공개 쇼호스트 프로필 탐색·매칭 기능 구축, 바이브 코딩, UI/UX, 마케팅, 브라우저 QA",
     thumbnail: {
       src: "/images/project-captures/livbee-home.webp",
       alt: "LIVBEE 운영 홈페이지의 데스크톱 메인 화면. 쇼핑라이브 모집 배너와 브랜드·출연자 매칭 안내가 보인다.",
       ratio: "wide",
       tone: "paper",
       caption: "LIVBEE · live homepage",
+    },
+    homeThumbnail: {
+      src: "/images/project-captures/livbee-host-directory.jpg",
+      alt: "LIVBEE 실제 전체 쇼호스트 목록. 공개 프로필 8개의 사진, 전문 분야, 소개와 출연 조건이 두 줄로 배치되어 있다.",
+      ratio: "square",
+      tone: "paper",
+      caption: "LIVBEE · 공개 쇼호스트 목록",
     },
     detailPageUrl: "/projects/livbee",
     externalUrl: "https://www.livbee.co.kr",

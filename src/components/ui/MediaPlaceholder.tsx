@@ -16,6 +16,7 @@ type MediaPlaceholderProps = {
   fitToOrientation?: boolean;
   zoom?: boolean;
   hoverCaption?: { label: string; title: string; description?: string };
+  imageSizes?: string;
 };
 
 const FOCUS_POSITION: Record<ObjectPosition, string> = {
@@ -30,7 +31,7 @@ const FOCUS_POSITION: Record<ObjectPosition, string> = {
   "bottom-right": "right 80%",
 };
 
-export function MediaPlaceholder({ media, priority = false, className = "", fit, fitToOrientation = false, zoom = false, hoverCaption }: MediaPlaceholderProps) {
+export function MediaPlaceholder({ media, priority = false, className = "", fit, fitToOrientation = false, zoom = false, hoverCaption, imageSizes }: MediaPlaceholderProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isProjectMedia = "alt" in media;
   const title = isProjectMedia ? media.caption : media.title;
@@ -68,7 +69,7 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
           alt={description}
           fill
           priority={priority}
-          sizes={sizes}
+          sizes={imageSizes ?? sizes}
           style={style}
           onLoad={handleLoad}
         />

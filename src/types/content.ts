@@ -36,6 +36,8 @@ export type Project = {
   tools: string[];
   summary: string;
   thumbnail: ProjectMedia;
+  /** Optional representative image for the one-page portfolio, preserving the detail page's own hero. */
+  homeThumbnail?: ProjectMedia;
   detailPageUrl: string;
   externalUrl?: string;
   visible: boolean;
