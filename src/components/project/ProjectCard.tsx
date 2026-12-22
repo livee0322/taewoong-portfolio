@@ -17,7 +17,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
       fit="contain"
       imageSizes={featured ? "(max-width: 767px) 100vw, (max-width: 1600px) 92vw, 1440px" : undefined}
       className={project.slug === "livbee" && project.homeThumbnail ? "livbee-directory-capture" : undefined}
-      hoverCaption={{ label: project.category, title: project.title, description: project.summary }}
+      zoom
     />
   );
 
@@ -25,12 +25,12 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
     <article className={`project-card${featured ? " project-card--featured" : ""}${hasImage ? "" : " project-card--unpictured"}`}>
       {hasImage ? <div className="project-card-media">{media}</div> : null}
       <div className="project-card-meta">
-        <p className="eyebrow">{project.number} / {project.category} / {project.year}</p>
+        <p className="eyebrow">{project.number} / {project.category}</p>
         <h3>{project.title}</h3>
         <p className="project-card-summary">{project.summary}</p>
-        <ul className="project-card-tags" aria-label={`${project.title} 역할`}>
-          {project.roles.slice(0, 3).map((role) => <li key={role}>{role}</li>)}
-        </ul>
+        {project.slug === "livbee" && project.externalUrl && (
+          <a className="folio-live-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">LIVBEE 바로가기 ↗</a>
+        )}
       </div>
     </article>
   );
