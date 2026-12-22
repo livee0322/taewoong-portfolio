@@ -4,7 +4,7 @@ import { usePortfolioContent } from "@/content/ContentProvider";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FolioMark, ContactSymbol } from "@/components/ui/FolioMark";
+import { ContactSymbol } from "@/components/ui/FolioMark";
 import { WorkTitle } from "@/components/ui/WorkTitle";
 
 function Lines({ value, manual = true }: { value: string; manual?: boolean }) {
@@ -22,8 +22,9 @@ export function HomeSections() {
   );
   const workGroups = workCategories.map((category) => ({
     ...category,
-    works: content.works.filter((work) => work.published && work.category === category.label),
+    works: content.works.filter((work) => work.published && !work.homeFeatured && work.category === category.label),
   }));
+  const featuredWork = content.works.find((work) => work.published && work.homeFeatured);
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -32,25 +33,22 @@ export function HomeSections() {
   return (
     <main>
       <section className="gallery-hero page-shell" aria-labelledby="hero-title">
-        <div className="folio-colophon"><p>{home.hero.eyebrow}</p><p>Selected work / {home.hero.period}</p></div>
+        <div className="folio-colophon"><p>{home.hero.eyebrow}</p><p>{home.hero.period}</p></div>
         <div className="folio-cover">
           <div className="folio-name-block">
-            <h1 id="hero-title" className="gallery-name" aria-label="TAEWOONG LEE"><span data-reveal>TAEWOONG</span><span data-reveal>LEE<span className="name-period">.</span></span></h1>
-            <div className="folio-signature"><FolioMark /><p>{home.hero.disciplines}</p></div>
+            <h1 id="hero-title" className="gallery-name" data-reveal>TAEWOONG LEE<span className="name-period">.</span></h1>
           </div>
           <div className="folio-introduction">
             <p className="gallery-position">{home.hero.title}</p>
             {home.hero.description ? <p className="folio-description">{home.hero.description}</p> : null}
-            <div className="folio-index" aria-label="프로젝트 목차">
-              {homeProjects.map((project) => <div className="folio-index-row" key={project.id}><span>{project.number}</span><span>{project.title}</span></div>)}
-            </div>
+            <p className="folio-disciplines">{home.hero.disciplines}</p>
           </div>
         </div>
       </section>
 
       <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">
         <SectionHeading eyebrow={home.projects.eyebrow} title={home.projects.title} description={home.projects.description} />
-        <div className="projects-list">{homeProjects.map((project) => <div data-reveal key={project.id}><ProjectCard project={project} /></div>)}</div>
+        <div className="projects-list">{homeProjects.map((project, index) => <div data-reveal key={project.id}><ProjectCard project={project} featured={index === 0} /></div>)}</div>
       </section>
 
       <section id="about" className="identity section page-shell" data-cms-section="home.about">
@@ -75,8 +73,18 @@ export function HomeSections() {
 
       <section id="works" className="selected-works section page-shell" data-cms-section="home.works">
         <div className="works-heading-row"><SectionHeading eyebrow={home.works.eyebrow} title={home.works.title} description={home.works.description} /></div>
+        {featuredWork ? (
+          <article className="featured-work-showcase" data-reveal>
+            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} priority fit="cover" />
+            <div className="featured-work-showcase-copy">
+              <p>{featuredWork.category}</p>
+              <h3><WorkTitle title={featuredWork.title} /></h3>
+              {featuredWork.description ? <p>{featuredWork.description}</p> : null}
+            </div>
+          </article>
+        ) : null}
         <div className="home-work-groups">
-          {workGroups.map((group, categoryIndex) => <section className="home-work-category" key={group.id} aria-labelledby={`home-work-${group.id}`}>
+          {workGroups.map((group, categoryIndex) => <section className={`home-work-category home-work-category--${group.frame}`} key={group.id} aria-labelledby={`home-work-${group.id}`}>
             <div className="home-work-category-heading">
               <p className="eyebrow">{String(categoryIndex + 1).padStart(2, "0")}</p>
               <h3 id={`home-work-${group.id}`}>{group.label}</h3>
@@ -85,8 +93,8 @@ export function HomeSections() {
             <div className="home-work-grid">
               {group.works.map((work, workIndex) => {
                 const isOriginalArtwork = work.src.startsWith("/images/commerce-archive/");
-                return <article className={`home-work-card${isOriginalArtwork ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
-                  <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 2} fit={isOriginalArtwork ? "contain" : undefined} />
+                return <article className={`home-work-card home-work-card--${work.ratio}${isOriginalArtwork ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
+                  <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 1} fit={isOriginalArtwork || group.frame !== "video" ? "contain" : "cover"} />
                   <h4><WorkTitle title={work.title} /></h4>
                 </article>;
               })}

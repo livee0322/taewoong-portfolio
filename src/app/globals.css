@@ -1075,3 +1075,83 @@ html { background: #fff; }
   .project-card--unpictured .project-card-summary { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .folio-index-arrow { transition: none; } }
+
+/* One-page editorial pass: readable type, one featured project, and the full work archive. */
+body { background: #fff; }
+.gallery-hero { min-height: auto; padding-top: clamp(34px, 4vw, 58px); }
+.folio-colophon { align-items: center; color: var(--color-muted); font-size: 14px; }
+.folio-colophon p:last-child { font-size: 12px; letter-spacing: .02em; }
+.folio-cover { grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr); align-items: end; gap: clamp(40px, 7vw, 112px); padding: clamp(52px, 7vw, 96px) 0 clamp(44px, 6vw, 80px); border-bottom: 1px solid var(--color-border); }
+.gallery-name { max-width: 9ch; font-family: Arial, Helvetica, sans-serif; font-size: clamp(52px, 6vw, 88px); line-height: .94; font-style: normal; font-weight: 600; letter-spacing: -.075em; }
+.name-period { color: var(--gallery-blue); }
+.gallery-position { max-width: 28ch; font-size: clamp(25px, 2.55vw, 38px); line-height: 1.35; letter-spacing: -.055em; }
+.folio-description { max-width: 44ch; margin-top: 18px; color: var(--color-muted); font-size: 17px; line-height: 1.72; }
+.folio-disciplines { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 15px; letter-spacing: -.01em; }
+
+.section-heading > .eyebrow { font-size: 12px; }
+.section-heading > h1, .section-heading > h2 { font-size: clamp(34px, 3.2vw, 48px); }
+.section-description { font-size: 16px; }
+.projects-list { margin-top: 38px; }
+.projects-list .project-card { grid-template-columns: minmax(0, 1.7fr) minmax(310px, .8fr); gap: clamp(32px, 5vw, 78px); padding-top: 26px; }
+.projects-list .project-card-media .media-placeholder { aspect-ratio: 16 / 9; }
+.projects-list .project-card-meta > h3, .projects-list .project-card-meta h3 { font-size: clamp(28px, 2.6vw, 40px); }
+.project-card-meta > .eyebrow { font-size: 11px; line-height: 1.55; }
+.project-card-summary { max-width: 42ch; font-size: 16px; line-height: 1.7; }
+.project-card-tags li { padding: 0; border: 0; border-radius: 0; font-size: 13px; }
+.project-card-tags li + li::before { content: "/"; margin-right: 12px; color: var(--color-soft); }
+.project-card--featured { grid-template-columns: 1fr !important; gap: 26px !important; padding-top: 0 !important; border-top: 0 !important; }
+.project-card--featured .project-card-media, .project-card--featured .project-card-meta { grid-column: 1 !important; }
+.project-card--featured .project-card-media .media-placeholder { aspect-ratio: 16 / 9; }
+.project-card--featured .project-card-meta { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.25fr); column-gap: clamp(36px, 6vw, 100px); align-items: start; }
+.project-card--featured .project-card-meta > .eyebrow { grid-column: 1 / -1; }
+.project-card--featured .project-card-meta > h3 { grid-column: 1; margin-top: 14px; }
+.project-card--featured .project-card-summary { grid-column: 2; grid-row: 2; margin-top: 14px; }
+.project-card--featured .project-card-tags { grid-column: 2; margin-top: 14px; }
+
+.featured-work-showcase { margin-top: 40px; }
+.featured-work-showcase > .media-placeholder { width: 100%; aspect-ratio: 16 / 9; background: #f3f4f7; }
+.featured-work-showcase .media-real-image { object-fit: cover; }
+.featured-work-showcase-copy { display: grid; grid-template-columns: minmax(160px, .45fr) minmax(0, 1.55fr); gap: 8px 24px; align-items: baseline; margin-top: 18px; }
+.featured-work-showcase-copy > p:first-child { grid-column: 1; color: var(--gallery-blue); font-size: 14px; }
+.featured-work-showcase-copy h3 { grid-column: 2; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.35; }
+.featured-work-showcase-copy > p:last-child:not(:first-child) { grid-column: 2; color: var(--color-muted); font-size: 15px; line-height: 1.65; }
+.home-work-groups { margin-top: clamp(72px, 8vw, 112px); }
+.home-work-category + .home-work-category { margin-top: clamp(80px, 9vw, 128px); }
+.home-work-category-heading { grid-template-columns: 44px minmax(0, 1fr) auto; padding-bottom: 18px; }
+.home-work-category-heading h3 { font-size: clamp(27px, 2.4vw, 36px); }
+.home-work-category-heading > .eyebrow, .home-work-category-heading > p:last-child { font-size: 12px; }
+.home-work-category .home-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(42px, 5vw, 72px) clamp(22px, 3vw, 42px); margin-top: 30px; }
+.home-work-card .media-placeholder { background: #f5f6f8; }
+.home-work-category--video .home-work-card .media-placeholder { aspect-ratio: 16 / 9; }
+.home-work-category--detail .home-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-work-category--detail .home-work-card .media-placeholder { aspect-ratio: 3 / 8; }
+.home-work-category--square .home-work-card .media-placeholder { aspect-ratio: 1; }
+.home-work-card h4 { margin-top: 13px; font-size: 17px; line-height: 1.48; letter-spacing: -.025em; }
+.home-work-card .work-title-episode { margin-top: 4px; font-size: 14px; }
+
+@media (max-width: 767px) {
+  .gallery-hero { padding-top: 24px; }
+  .folio-colophon { font-size: 12px; }
+  .folio-colophon p:last-child { font-size: 10px; }
+  .folio-cover { grid-template-columns: 1fr; gap: 30px; padding: 42px 0 46px; }
+  .gallery-name { max-width: 8ch; font-size: clamp(46px, 13vw, 60px); white-space: normal; }
+  .gallery-position { max-width: 25ch; font-size: 26px; }
+  .folio-description { margin-top: 14px; font-size: 16px; line-height: 1.68; }
+  .folio-disciplines { margin-top: 22px; font-size: 14px; }
+  .projects-list .project-card, .project-card--featured { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .project-card--featured .project-card-meta { display: block; }
+  .project-card--featured .project-card-summary { margin-top: 12px; }
+  .project-card-summary { font-size: 16px; }
+  .project-card-tags li { font-size: 12px; }
+  .featured-work-showcase { margin-top: 30px; }
+  .featured-work-showcase-copy { display: block; margin-top: 14px; }
+  .featured-work-showcase-copy h3 { margin-top: 6px; font-size: 23px; }
+  .featured-work-showcase-copy > p:last-child:not(:first-child) { margin-top: 8px; font-size: 14px; }
+  .home-work-groups { margin-top: 72px; }
+  .home-work-category-heading { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  .home-work-category-heading h3 { font-size: 25px; }
+  .home-work-category .home-work-grid { grid-template-columns: 1fr; gap: 38px; margin-top: 24px; }
+  .home-work-category--detail .home-work-grid, .home-work-category--square .home-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+  .home-work-category--detail .home-work-card h4, .home-work-category--square .home-work-card h4 { font-size: 14px; }
+  .home-work-card h4 { font-size: 16px; }
+}

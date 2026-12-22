@@ -3,9 +3,10 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 
 type ProjectCardProps = {
   project: Project;
+  featured?: boolean;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, featured = false }: ProjectCardProps) {
   const hasImage = Boolean(project.thumbnail.src);
 
   const media = (
@@ -17,7 +18,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   );
 
   return (
-    <article className={`project-card${hasImage ? "" : " project-card--unpictured"}`}>
+    <article className={`project-card${featured ? " project-card--featured" : ""}${hasImage ? "" : " project-card--unpictured"}`}>
       {hasImage ? <div className="project-card-media">{media}</div> : null}
       <div className="project-card-meta">
         <p className="eyebrow">{project.number} / {project.category} / {project.year}</p>
