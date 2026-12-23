@@ -1,17 +1,11 @@
 "use client";
 
 import { usePortfolioContent } from "@/content/ContentProvider";
+import { WorkCover } from "./WorkCover";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ContactSymbol } from "@/components/ui/FolioMark";
 import { WorkTitle } from "@/components/ui/WorkTitle";
-
-function Lines({ value, manual = true }: { value: string; manual?: boolean }) {
-  const lines = value.split("\n");
-  if (!manual) return <>{value.replace(/\n/g, " ")}</>;
-  return <>{lines.map((line, index) => <span key={`${line}-${index}`}>{line}{index < lines.length - 1 ? <br /> : null}</span>)}</>;
-}
 
 export function HomeSections() {
   const content = usePortfolioContent();
@@ -28,23 +22,12 @@ export function HomeSections() {
   const homeProjects = content.projects
     .filter((project) => project.visible && project.showOnHome)
     .sort((a, b) => a.sortOrder - b.sortOrder);
+  const phone = home.contact.phone.replace(/\D/g, "");
   const [name, role] = home.hero.eyebrow.split("·").map((part) => part.trim());
 
   return (
-    <main>
-      <section className="gallery-hero page-shell" aria-labelledby="hero-title">
-        <div className="folio-colophon"><p>{home.hero.eyebrow}</p><p>{home.hero.period}</p></div>
-        <div className="folio-cover">
-          <div className="folio-name-block">
-            <h1 id="hero-title" className="gallery-name" data-reveal>TAEWOONG <span className="name-last">LEE<span className="name-period">.</span></span></h1>
-          </div>
-          <div className="folio-introduction" data-reveal>
-            <p className="gallery-position">{home.hero.title}</p>
-            {home.hero.description ? <p className="folio-description">{home.hero.description}</p> : null}
-            <p className="folio-disciplines">{home.hero.disciplines}</p>
-          </div>
-        </div>
-      </section>
+    <main className="folio-home">
+      <WorkCover />
 
       <section id="projects" className="selected-projects section page-shell" data-cms-section="home.projects">
         <SectionHeading eyebrow={home.projects.eyebrow} title={home.projects.title} description={home.projects.description} />
@@ -78,7 +61,7 @@ export function HomeSections() {
         <div className="works-heading-row"><SectionHeading eyebrow={home.works.eyebrow} title={home.works.title} description={home.works.description} /></div>
         {featuredWork ? (
           <article className="featured-work-showcase" data-reveal>
-            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} priority fit="contain" hoverCaption={{ label: featuredWork.category, title: featuredWork.title, description: featuredWork.description }} />
+            <MediaPlaceholder media={{ src: featuredWork.src, alt: featuredWork.alt, tone: featuredWork.tone, ratio: "wide", caption: featuredWork.title, focus: featuredWork.focus }} priority fit="contain" zoom />
             <div className="featured-work-showcase-copy">
               <p>{featuredWork.category}</p>
               <h3><WorkTitle title={featuredWork.title} /></h3>
@@ -99,7 +82,7 @@ export function HomeSections() {
               {group.works.map((work, workIndex) => {
                 const isOriginalArtwork = work.src.startsWith("/images/commerce-archive/");
                 return <article className={`home-work-card home-work-card--${work.ratio}${isOriginalArtwork ? " is-original-artwork" : ""}`} data-reveal key={work.id}>
-                  <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 1} fit="contain" hoverCaption={{ label: group.label, title: work.title, description: work.description }} />
+                  <MediaPlaceholder media={{ src: work.src, alt: work.alt, tone: work.tone, ratio: work.ratio, caption: work.title, focus: work.focus }} priority={categoryIndex === 0 && workIndex < 1} fit="contain" zoom />
                   <h4><WorkTitle title={work.title} /></h4>
                 </article>;
               })}
@@ -109,27 +92,15 @@ export function HomeSections() {
         </div>
       </section>
 
-      <div className="home-contact-band">
-      <section id="contact" className="contact section page-shell" data-cms-section="home.contact">
-        <div className="contact-ending">
-          <div className="contact-copy" data-reveal>
-            <p className="eyebrow"><ContactSymbol />{home.contact.eyebrow}</p>
-            <h2><Lines value={home.contact.title} /></h2>
-            {home.contact.description ? (
-              <p className="contact-intro">{home.contact.description}</p>
-            ) : null}
+      <div className="book-end">
+        <section id="contact" className="page-shell" data-cms-section="home.contact">
+          <h2 data-reveal>{home.contact.title}.</h2>
+          <div className="book-contacts" data-reveal>
+            <p>{name} · {role}</p>
+            {home.contact.email && <a href={`mailto:${home.contact.email}`}>{home.contact.email}</a>}
+            {phone && <a href={`tel:${phone}`}>{phone.replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3")}</a>}
           </div>
-          <div className="contact-card" data-reveal>
-            <p className="contact-name">{name}</p>
-            {role ? <p className="contact-role">{role}</p> : null}
-            {home.contact.email ? <p className="contact-line"><span>Email</span><a href={`mailto:${home.contact.email}`}>{home.contact.email}</a></p> : null}
-            {home.contact.phone ? (
-              <p className="contact-line"><span>Phone</span><a href={`tel:${home.contact.phone}`}>010-3074-6564</a></p>
-            ) : null}
-            <p className="contact-line"><span>GitHub</span><a href="https://github.com/livee0322" target="_blank" rel="noopener noreferrer">github.com/livee0322</a></p>
-          </div>
-        </div>
-      </section>
+        </section>
       </div>
     </main>
   );

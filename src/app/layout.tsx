@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "TAEWOONG LEE — Planning, Design, Content, Commerce",
     template: "%s — TAEWOONG LEE",
   },
-  description: "상세페이지와 배너부터 촬영, 영상, 쇼핑라이브, 서비스 기획과 QA까지 직접 해온 이태웅의 포트폴리오.",
+  description: "이태웅의 디자인 포트폴리오. LIVBEE 서비스 기획과 웹·앱 디자인, 쇼핑라이브 및 콘텐츠 제작 사례.",
 };
 
 export const viewport: Viewport = {

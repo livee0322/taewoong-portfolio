@@ -58,10 +58,10 @@ export const seedSnapshot: PortfolioSnapshot = {
   home: {
     hero: {
       eyebrow: "이태웅 · 디자이너",
-      title: "상세페이지·콘텐츠 제작부터 쇼핑라이브, 웹·앱 UI/UX 및 QA까지.",
+      title: "커머스 콘텐츠와 웹·앱 화면을 디자인합니다.",
       description: "",
       period: "2019 — NOW",
-      disciplines: "기획 · 디자인 · 콘텐츠 · 커머스",
+      disciplines: "서비스 기획 · UI/UX · QA",
       lineBreaks: "auto",
     },
     about: {

@@ -15,7 +15,6 @@ type MediaPlaceholderProps = {
   /** When true, a portrait-oriented source image is shown uncropped (contain) instead of being cover-cropped to the frame. Landscape/square sources are unaffected. */
   fitToOrientation?: boolean;
   zoom?: boolean;
-  hoverCaption?: { label: string; title: string; description?: string };
   imageSizes?: string;
 };
 
@@ -31,7 +30,7 @@ const FOCUS_POSITION: Record<ObjectPosition, string> = {
   "bottom-right": "right 80%",
 };
 
-export function MediaPlaceholder({ media, priority = false, className = "", fit, fitToOrientation = false, zoom = false, hoverCaption, imageSizes }: MediaPlaceholderProps) {
+export function MediaPlaceholder({ media, priority = false, className = "", fit, fitToOrientation = false, zoom = false, imageSizes }: MediaPlaceholderProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isProjectMedia = "alt" in media;
   const title = isProjectMedia ? media.caption : media.title;
@@ -60,7 +59,6 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
       className={`media-placeholder${source ? " has-source" : ""} media-${media.ratio} tone-${media.tone} ${className}`}
       {...(!source ? { role: "img", "aria-label": description } : {})}
       data-priority={priority ? "true" : undefined}
-      data-gallery-hover={source && hoverCaption && !zoom ? "true" : undefined}
     >
       {source ? (
         <SafeImage
@@ -74,16 +72,11 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
           onLoad={handleLoad}
         />
       ) : null}
-      {source && hoverCaption && !zoom ? (
-        <div className="media-hover-caption" aria-hidden="true">
-          <div className="media-hover-caption-inner">
-            <span className="media-hover-label">{hoverCaption.label}</span>
-            <strong>{hoverCaption.title}</strong>
-            {hoverCaption.description ? <span className="media-hover-description">{hoverCaption.description}</span> : null}
-          </div>
-        </div>
-      ) : null}
-      {source && zoom ? <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}><span className="zoom-title">{title}</span><span className="zoom-action">크게 보기</span></button> : null}
+      {source && zoom && (
+        <button type="button" className="media-zoom-trigger" aria-label={`${description} 크게 보기`} onClick={() => dialogRef.current?.showModal()}>
+          <span className="zoom-title">{title}</span><span className="zoom-action">크게 보기</span>
+        </button>
+      )}
       <div className="media-placeholder-grid" aria-hidden="true" />
       <div className="media-placeholder-mark" aria-hidden="true">
         <span>TL</span>
@@ -94,8 +87,10 @@ export function MediaPlaceholder({ media, priority = false, className = "", fit,
     </div>
     {source && zoom ? <dialog className="media-lightbox" ref={dialogRef} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
       <button type="button" className="media-lightbox-close" onClick={() => dialogRef.current?.close()} aria-label="이미지 닫기">닫기 ×</button>
+      <div className="zoom-surface">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={source} alt={description} loading="lazy" />
+      </div>
       <p>{title}</p>
     </dialog> : null}
     </>

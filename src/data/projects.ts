@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     id: "livbee",
     slug: "livbee",
-    category: "Product / Service",
+    category: "서비스 기획",
     number: "01",
     title: "LIVBEE",
     subtitle: "브랜드와 쇼호스트가 조건과 작업 이력을 확인하는 매칭 서비스.",
@@ -13,7 +13,7 @@ export const projects: Project[] = [
     roles: ["Product Planning", "UX/UI", "AI Workflow", "Browser QA", "Project Management"],
     tools: ["Figma", "Asana", "Obsidian", "ChatGPT", "Claude", "Codex", "GitHub", "Vercel"],
     summary:
-      "직접 기획·운영 중인 브랜드·쇼호스트 매칭 플랫폼. 공개 쇼호스트 프로필 탐색·매칭 기능 구축, 바이브 코딩, UI/UX, 마케팅, 브라우저 QA",
+      "브랜드와 쇼호스트를 연결하는 매칭 서비스. 프로필 검색과 섭외 제안 화면을 직접 기획하고 구현했습니다.",
     thumbnail: {
       src: "/images/project-captures/livbee-home.webp",
       alt: "LIVBEE 운영 홈페이지의 데스크톱 메인 화면. 쇼핑라이브 모집 배너와 브랜드·출연자 매칭 안내가 보인다.",
@@ -96,7 +96,7 @@ export const projects: Project[] = [
   {
     id: "shopping-live",
     slug: "shopping-live",
-    category: "Shopping Live / Commerce Content",
+    category: "라이브 커머스",
     number: "02",
     title: "쇼핑라이브 촬영 및 기획",
     subtitle: "상품 분석에서 촬영·홍보물·방송 현장까지.",
@@ -105,13 +105,13 @@ export const projects: Project[] = [
     roles: ["Product Analysis", "Content Planning", "Promotion Design", "Live Operation"],
     tools: ["Photoshop", "Illustrator", "Premiere Pro", "Camera workflow"],
     summary:
-      "상품 소구점 도출, 사전 홍보물·상세페이지, 현장 촬영·운영",
+      "상품별 시연 순서 기획, 방송 홍보물 제작, 현장 촬영·운영",
     thumbnail: {
       src: "/images/project-captures/shopping-live.webp",
       alt: "쇼핑라이브 방송에서 진행자가 제품을 직접 시식하며 소개하는 장면",
       ratio: "wide",
       tone: "stone",
-      caption: "Shopping Live · live broadcast",
+      caption: "쇼핑라이브 · 상품 시연",
     },
     detailPageUrl: "/projects/shopping-live",
     visible: true,
@@ -139,7 +139,7 @@ export const projects: Project[] = [
         alt: "쇼핑라이브 방송에서 진행자가 제품을 직접 시식하며 소개하는 장면",
         ratio: "portrait",
         tone: "stone",
-        caption: "Shopping Live · live broadcast",
+        caption: "쇼핑라이브 · 상품 시연",
       },
       {
         src: "/images/selected-works/mini-led-campaign.jpg",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
   {
     id: "design-content",
     slug: "design-content",
-    category: "Design / Content",
+    category: "콘텐츠 디자인",
     number: "03",
     title: "실무 디자인 및 콘텐츠 제작",
     subtitle: "상세페이지·배너·영상 그래픽을 채널별 목적에 맞게 제작.",
@@ -170,11 +170,11 @@ export const projects: Project[] = [
     tools: ["Photoshop", "Illustrator", "Premiere Pro", "Figma"],
     summary: "상세페이지, 프로모션 배너, 유튜브 썸네일, 영상 타이틀·자막",
     thumbnail: {
-      src: "/images/selected-works/traffic-safety-title.jpg",
-      alt: "교통안전TV 생활권 안심도로 콘텐츠 썸네일",
+      src: "/images/selected-works/editor-pick-dochi-caption.jpg",
+      alt: "강원도 도치잡이 영상 인터뷰 자막",
       ratio: "wide",
       tone: "sand",
-      caption: "YouTube thumbnail · content design",
+      caption: "편집자픽 · 강원도 도치잡이",
       focus: "center",
     },
     detailPageUrl: "/projects/design-content",
@@ -210,7 +210,7 @@ export const projects: Project[] = [
   {
     id: "sellernote",
     slug: "sellernote",
-    category: "App QA / UI Design",
+    category: "앱 디자인 · QA",
     number: "04",
     title: "셀러노트 앱 출시 QA 및 디자인 개선",
     subtitle: "웹·앱 화면 QA와 반복 UI의 컴포넌트 정리.",
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     type: "App QA / UI Design",
     roles: ["Release QA", "UI Improvement", "Component Design", "Design QA"],
     tools: ["Figma", "Auto Layout", "Component System"],
-    summary: "셀러노트(셀러차트) 웹·앱 QA, UI 수정, Figma 컴포넌트 정리",
+    summary: "출시 전 웹·앱 화면 검수, UI 수정, Figma 컴포넌트 정리",
     thumbnail: {
       src: "/images/project-captures/sellernote-dashboard.png",
       alt: "셀러차트 서비스 대시보드의 마케팅 배너와 상품 분석 화면",
