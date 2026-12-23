@@ -1302,3 +1302,11 @@ body:has(.folio-home dialog[open]) { overflow: hidden; }
   .studio-ticker div { width:100%; white-space:normal; text-align:center; justify-content:center; }
   .studio-ticker span:not(:first-child), .studio-ticker span::after, .view-pill { display:none; }
 }
+
+.reel-detail { opacity:0; }
+@keyframes livbee-screen { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:no-preference) {
+  .reel-scene[data-active=true] .reel-detail { animation:livbee-screen .95s var(--ease-out) 2.3s both; }
+  .reel-scene[data-active=true] .reel-phone .reel-detail { animation-delay:2.55s; }
+  .reel-stage[data-playing=false] .reel-scene[data-active=true] .reel-detail { animation-play-state:paused; }
+}

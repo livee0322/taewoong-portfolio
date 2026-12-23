@@ -11,12 +11,12 @@ export function HomeSections() {
   const content = usePortfolioContent();
   const { home } = content;
   const capabilities = home.about.capabilities.filter((item) => item.visible);
-  const workCategories = [...content.categories, { id: "live-highlights", label: "쇼핑라이브 콘텐츠", frame: "video", visible: true }].filter((category) =>
+  const workCategories = content.categories.filter((category) =>
     category.visible && content.works.some((work) => work.published && work.category === category.label),
   );
   const workGroups = workCategories.map((category) => ({
     ...category,
-    works: content.works.filter((work) => work.published && !work.homeFeatured && work.category === category.label && (category.id !== "live-highlights" || work.id === "shopping-live-studio")),
+    works: content.works.filter((work) => work.published && !work.homeFeatured && work.category === category.label),
   }));
   const featuredWork = content.works.find((work) => work.published && work.homeFeatured);
   const homeProjects = content.projects

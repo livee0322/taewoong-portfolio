@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const slides = [
-  { title: "LIVBEE", caption: "웹·모바일 화면 설계", src: "/images/project-captures/livbee-home.webp" },
+  { title: "LIVBEE", caption: "웹·모바일 화면 설계", src: "/images/livbee/cover-web.jpg" },
   { title: "셀러차트", caption: "대시보드 · 웹 UI 검수", src: "/images/project-captures/sellernote-dashboard.png" },
   { title: "조립 설명서", caption: "제품 도해 · 편집 디자인", src: "/images/selected-works/laundry-basket-assembly-manual.jpg" },
 ];
@@ -42,7 +42,7 @@ export function WorkCover() {
         <p><b>이태웅 <span>서비스 기획 · UI/UX · 콘텐츠 디자인</span></b></p>
       </div>
       <div className="cover-reel" role="group" aria-label="대표 작업 미리보기">
-        <div className="reel-stage" onTouchStart={e => {
+        <div className="reel-stage" data-playing={playing} onTouchStart={e => {
           const t = e.touches[0];
           touch.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
         }} onTouchEnd={e => {
@@ -55,9 +55,13 @@ export function WorkCover() {
           {slides.map((slide, i) => <div key={slide.src} className="reel-scene" aria-hidden={i !== index} data-active={i === index}>
             <div className={["reel-desktop", "reel-dashboard", "reel-sheet"][i]}>
               <Image src={slide.src} alt={slide.title + " " + slide.caption} fill unoptimized loading="eager" />
+              {i === 0 && <Image className="reel-detail" src="/images/livbee/cover-web-detail.jpg" alt="" fill unoptimized loading="eager" />}
             </div>
             {i === 2 && <div className="reel-sheet"><Image src="/images/selected-works/cleaning-tool-assembly-manual.jpg" alt="청소 도구 조립 설명서" fill unoptimized loading="eager" /></div>}
-            {i === 0 && <div className="reel-phone"><Image src="/images/livbee/main-mobile.png" alt="LIVBEE 모바일 홈" fill unoptimized loading="eager" /></div>}
+            {i === 0 && <div className="reel-phone">
+              <Image src="/images/livbee/cover-phone.jpg" alt="LIVBEE 모바일 홈" fill unoptimized loading="eager" />
+              <Image className="reel-detail" src="/images/livbee/cover-phone-detail.jpg" alt="" fill unoptimized loading="eager" />
+            </div>}
           </div>)}
         </div>
         <div className="reel-track" aria-hidden="true">{slides.map((s,i) => <i key={s.title} data-active={index === i} />)}</div>
